@@ -2,6 +2,8 @@
 
 import { useParams } from "next/navigation";
 import Navigation from "@/components/nav/Navigation";
+
+export const runtime = 'edge';
 import Link from "next/link";
 
 export default function CaseStudyPage() {
