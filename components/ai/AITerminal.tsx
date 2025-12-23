@@ -1,0 +1,107 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import { cn } from "@/lib/utils";
+
+const COMMANDS = {
+    help: "Available commands: /stack, /about, /contact, /clear",
+    about: "Dennis Sabu: Electronics & Computer Engineering Student. Developer. Designer. Artist.",
+    contact: "Location: Idukki, Kerala, India | Email: dennissabu412@gmail.com",
+    stack: "CORE: Next.js 14 | STYLE: Tailwind + GSAP | TYPE: TypeScript | DEPLOY: Cloudflare, AWS, Hostinger, Vercel"
+};
+
+
+export default function AITerminal() {
+    const [history, setHistory] = useState<string[]>(["Welcome to Dennis Sabu's Neural Interface. Type '/help' for options."]);
+    const [input, setInput] = useState("");
+    const scrollRef = useRef<HTMLDivElement>(null);
+    // ...
+    {/* Terminal Header */ }
+    <div className="flex items-center gap-2 px-4 py-3 bg-zinc-900 border-b border-zinc-800">
+        <div className="w-3 h-3 rounded-full bg-red-500" />
+        <div className="w-3 h-3 rounded-full bg-yellow-500" />
+        <div className="w-3 h-3 rounded-full bg-green-500" />
+        <span className="ml-2 text-zinc-500 text-xs truncate">user@dennis-sabu:~</span>
+    </div>
+
+    useEffect(() => {
+        if (scrollRef.current) {
+            scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+        }
+    }, [history]);
+
+    const handleCommand = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!input.trim()) return;
+
+        const cleanInput = input.trim().toLowerCase();
+        const cmd = cleanInput.startsWith("/") ? cleanInput.slice(1) : cleanInput;
+
+        let response = `Command not found: ${cleanInput}`;
+
+        // Command Logic
+        if (cmd === "clear") {
+            setHistory(["Welcome to Dennis Sabu's Neural Interface. Type '/help' for options."]);
+            setInput("");
+            return;
+        }
+
+        if (COMMANDS[cmd as keyof typeof COMMANDS]) {
+            response = COMMANDS[cmd as keyof typeof COMMANDS];
+        }
+
+        setHistory(prev => [...prev, `> ${input}`, response]);
+        setInput("");
+    };
+
+    return (
+        <section id="terminal" className="py-16 md:py-32 bg-black relative z-10 flex flex-col items-center justify-center">
+            <div className="container mx-auto px-4 text-center mb-8 md:mb-10">
+                <h2 className="font-syne text-3xl md:text-7xl font-bold mb-4 md:mb-6 text-white">
+                    Automating the <span className="text-accent1">Impossible</span>.
+                </h2>
+                <p className="font-inter text-zinc-400 text-sm md:text-lg max-w-2xl mx-auto">
+                    Interact with the system directly. The code listens.
+                </p>
+            </div>
+
+            <div className="w-full max-w-2xl bg-black border border-zinc-800 rounded-xl overflow-hidden shadow-2xl font-mono text-sm mx-4">
+                {/* Terminal Header */}
+                <div className="flex items-center gap-2 px-4 py-3 bg-zinc-900 border-b border-zinc-800">
+                    <div className="w-3 h-3 rounded-full bg-red-500" />
+                    <div className="w-3 h-3 rounded-full bg-yellow-500" />
+                    <div className="w-3 h-3 rounded-full bg-green-500" />
+                    <span className="ml-2 text-zinc-500 text-xs truncate">user@dennis-sabu:~</span>
+                </div>
+
+                {/* Terminal Body */}
+                <div
+                    ref={scrollRef}
+                    className="h-[50vh] md:h-[300px] overflow-y-auto p-4 text-zinc-300 space-y-2 no-scrollbar"
+                >
+                    {history.map((line, i) => (
+                        <div key={i} className={cn(
+                            "break-words whitespace-pre-wrap",
+                            line.startsWith(">") ? "text-accent1" : "text-zinc-300"
+                        )}>
+                            {line}
+                        </div>
+                    ))}
+                </div>
+
+                {/* Input Area */}
+                <form onSubmit={handleCommand} className="flex items-center border-t border-zinc-800 bg-black p-2">
+                    <span className="text-accent1 mr-2 pl-2">❯</span>
+                    <input
+                        type="text"
+                        value={input}
+                        onChange={(e) => setInput(e.target.value)}
+                        className="flex-1 bg-transparent border-none outline-none text-white placeholder-zinc-700"
+                        placeholder="Type a command..."
+                        autoFocus
+                    />
+                </form>
+            </div>
+        </section>
+    );
+}
