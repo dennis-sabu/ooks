@@ -1,5 +1,7 @@
 "use client";
 
+export const runtime = 'edge';
+
 import Navigation from "@/components/nav/Navigation";
 import { PROJECTS } from "@/lib/data";
 import Image from "next/image";
