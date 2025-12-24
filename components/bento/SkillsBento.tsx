@@ -23,11 +23,11 @@ export default function SkillsBento() {
                     colSpan={2}
                     className="h-[300px] md:h-[400px] group"
                 >
-                    <div className="w-full h-full p-8 flex flex-col justify-end bg-zinc-900 relative overflow-hidden">
-                        <div className="absolute top-0 right-0 p-4 opacity-20 font-syne text-9xl font-bold text-white leading-none select-none">
+                    <div className="w-full h-full p-6 md:p-8 flex flex-col justify-end bg-zinc-900 relative overflow-hidden">
+                        <div className="absolute top-0 right-0 p-4 opacity-20 font-syne text-6xl md:text-9xl font-bold text-white leading-none select-none">
                             WEB
                         </div>
-                        <ul className="space-y-2 relative z-10 font-mono text-lg md:text-xl text-zinc-400 group-hover:text-white transition-colors">
+                        <ul className="space-y-2 relative z-10 font-mono text-base md:text-xl text-zinc-400 group-hover:text-white transition-colors">
                             <li className="border-b border-white/10 pb-1 flex justify-between">
                                 <span>React / Next.js</span>
                                 <span className="opacity-0 group-hover:opacity-100 transition-opacity text-accent1">01</span>
@@ -55,8 +55,8 @@ export default function SkillsBento() {
                     colSpan={1}
                     className="h-[300px] md:h-[400px] group bg-accent2"
                 >
-                    <div className="w-full h-full flex items-center justify-center bg-accent2 text-black relative overflow-hidden p-6">
-                        <div className="font-syne font-bold text-5xl md:text-6xl text-center leading-none tracking-tighter mix-blend-multiply group-hover:scale-110 transition-transform duration-500">
+                    <div className="w-full h-full flex items-center justify-center bg-accent2 text-black relative overflow-hidden p-4 md:p-6">
+                        <div className="font-syne font-bold text-4xl md:text-6xl text-center leading-none tracking-tighter mix-blend-multiply group-hover:scale-110 transition-transform duration-500">
                             FLUTTER<br />DART<br />MOBILE
                         </div>
                         <div className="absolute bottom-4 right-4 animate-spin-slow">
@@ -76,7 +76,7 @@ export default function SkillsBento() {
                 >
                     <div className="w-full h-full bg-black relative overflow-hidden flex flex-col justify-center">
                         {/* Marquee Effect */}
-                        <div className="whitespace-nowrap flex gap-8 animate-marquee font-syne font-bold text-6xl md:text-8xl text-zinc-800 group-hover:text-zinc-700 transition-colors">
+                        <div className="whitespace-nowrap flex gap-4 md:gap-8 animate-marquee font-syne font-bold text-4xl md:text-8xl text-zinc-800 group-hover:text-zinc-700 transition-colors">
                             <span>PYTHON</span>
                             <span className="text-accent1">NODE.JS</span>
                             <span>SQL</span>
@@ -84,7 +84,7 @@ export default function SkillsBento() {
                             <span>DOCKER</span>
                             <span>AWS</span>
                         </div>
-                        <div className="whitespace-nowrap flex gap-8 animate-marquee-reverse font-syne font-bold text-6xl md:text-8xl text-zinc-800 group-hover:text-zinc-700 transition-colors mt-4">
+                        <div className="whitespace-nowrap flex gap-4 md:gap-8 animate-marquee-reverse font-syne font-bold text-4xl md:text-8xl text-zinc-800 group-hover:text-zinc-700 transition-colors mt-2 md:mt-4">
                             <span>TENSORFLOW</span>
                             <span>GRAPHQL</span>
                             <span className="text-white">API DESIGN</span>

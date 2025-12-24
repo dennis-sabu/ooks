@@ -33,9 +33,9 @@ export default function Footer() {
                         © {new Date().getFullYear()} Dennis Sabu.
                     </div>
                     <div className="flex gap-8">
-                        <a href="#" className="hover:text-white transition-colors">Twitter</a>
-                        <a href="#" className="hover:text-white transition-colors">GitHub</a>
-                        <a href="#" className="hover:text-white transition-colors">LinkedIn</a>
+                        <a href="https://github.com/dennis-sabu" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">GitHub</a>
+                        <a href="https://instagram.com/dennis_sabu" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Instagram</a>
+                        <a href="https://www.linkedin.com/in/dennis-sabu-0916a3326/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LinkedIn</a>
                     </div>
                 </div>
             </div>

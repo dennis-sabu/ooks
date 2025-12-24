@@ -26,7 +26,7 @@ export function BentoCard({
 }) {
     return (
         <div className={cn(
-            "group relative overflow-hidden rounded-2xl md:rounded-3xl bg-glass border border-white/10 p-4 md:p-6 flex flex-col justify-between h-[300px] md:h-[500px] transition-all duration-300 hover:border-accent1/50 hover:shadow-[0_0_30px_rgba(204,255,0,0.1)]",
+            "group relative overflow-hidden rounded-2xl md:rounded-3xl bg-glass border border-white/10 p-4 md:p-6 flex flex-col justify-between min-h-[300px] md:h-[500px] transition-all duration-300 hover:border-accent1/50 hover:shadow-[0_0_30px_rgba(204,255,0,0.1)]",
             colSpan === 2 ? "md:col-span-2" : "md:col-span-1",
             colSpan === 3 ? "md:col-span-3" : "",
             className

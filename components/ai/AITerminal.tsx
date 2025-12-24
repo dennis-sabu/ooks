@@ -15,6 +15,22 @@ export default function AITerminal() {
     const [history, setHistory] = useState<string[]>(["Welcome to Dennis Sabu's Neural Interface. Type '/help' for options."]);
     const [input, setInput] = useState("");
     const scrollRef = useRef<HTMLDivElement>(null);
+    const sectionRef = useRef<HTMLElement>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
+
+    // Scroll to terminal section on mount
+    useEffect(() => {
+        // Small timeout to ensure layout is ready
+        const timer = setTimeout(() => {
+            if (sectionRef.current) {
+                sectionRef.current.scrollIntoView({ behavior: "instant", block: "center" });
+            }
+            if (inputRef.current) {
+                inputRef.current.focus({ preventScroll: true });
+            }
+        }, 100);
+        return () => clearTimeout(timer);
+    }, []);
     // ...
     {/* Terminal Header */ }
     <div className="flex items-center gap-2 px-4 py-3 bg-zinc-900 border-b border-zinc-800">
@@ -55,7 +71,7 @@ export default function AITerminal() {
     };
 
     return (
-        <section id="terminal" className="py-16 md:py-32 bg-black relative z-10 flex flex-col items-center justify-center">
+        <section id="terminal" ref={sectionRef} className="py-16 md:py-32 bg-black relative z-10 flex flex-col items-center justify-center">
             <div className="container mx-auto px-4 text-center mb-8 md:mb-10">
                 <h2 className="font-syne text-3xl md:text-7xl font-bold mb-4 md:mb-6 text-white">
                     Automating the <span className="text-accent1">Impossible</span>.
@@ -93,12 +109,12 @@ export default function AITerminal() {
                 <form onSubmit={handleCommand} className="flex items-center border-t border-zinc-800 bg-black p-2">
                     <span className="text-accent1 mr-2 pl-2">❯</span>
                     <input
+                        ref={inputRef}
                         type="text"
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         className="flex-1 bg-transparent border-none outline-none text-white placeholder-zinc-700"
                         placeholder="Type a command..."
-                        autoFocus
                     />
                 </form>
             </div>
