@@ -95,11 +95,12 @@ export default function AboutPage() {
 
                 <div className="hero-image absolute top-1/2 left-[54%] -translate-x-1/2 -translate-y-1/2 w-[280px] md:w-[380px] aspect-[3/4] z-10 block">
                     <Image
-                        src="/me.jpg"
+                        src="/me.png"
                         alt="Dennis Sabu"
                         fill
                         className="object-cover"
                         priority
+                        sizes="(max-width: 768px) 80vw, 380px"
                     />
                     {/* Gradient Fade at bottom to blend with black bg */}
                     <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black to-transparent" />
@@ -144,26 +145,27 @@ export default function AboutPage() {
                     <div className="absolute inset-0 opacity-20">
                         <div className="absolute top-10 left-10 w-96 h-96 bg-accent1 blur-[150px] rounded-full mix-blend-screen animate-pulse" />
                     </div>
-                    <div className="grid grid-cols-2 gap-8 md:gap-20 z-10 w-full max-w-5xl px-8">
+                    {/* Updated Grid for Mobile: 1 col on mobile, 2 cols on md, adjusted spacing */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-20 z-10 w-full max-w-5xl px-8 h-full md:h-auto overflow-y-auto md:overflow-visible content-center py-20 md:py-0">
                         <div className="space-y-4 group">
                             <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center border border-white/10 group-hover:bg-accent1 group-hover:text-black transition-colors duration-300">
                                 <Code size={32} />
                             </div>
-                            <h3 className="font-syne text-4xl font-bold">Development</h3>
+                            <h3 className="font-syne text-3xl md:text-4xl font-bold">Development</h3>
                             <p className="font-mono text-zinc-500 text-sm">Next.js, React, Node, Python, Flutter</p>
                         </div>
-                        <div className="space-y-4 group mt-20">
+                        <div className="space-y-4 group md:mt-20">
                             <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center border border-white/10 group-hover:bg-accent1 group-hover:text-black transition-colors duration-300">
                                 <Globe size={32} />
                             </div>
-                            <h3 className="font-syne text-4xl font-bold">Digital Art</h3>
+                            <h3 className="font-syne text-3xl md:text-4xl font-bold">Digital Art</h3>
                             <p className="font-mono text-zinc-500 text-sm">Three.js, WebGL, Shader Programming</p>
                         </div>
                         <div className="space-y-4 group">
                             <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center border border-white/10 group-hover:bg-accent1 group-hover:text-black transition-colors duration-300">
                                 <Cpu size={32} />
                             </div>
-                            <h3 className="font-syne text-4xl font-bold">Engineering</h3>
+                            <h3 className="font-syne text-3xl md:text-4xl font-bold">Engineering</h3>
                             <p className="font-mono text-zinc-500 text-sm">System Architecture, Database Design</p>
                         </div>
                     </div>

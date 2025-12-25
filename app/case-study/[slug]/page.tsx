@@ -21,7 +21,18 @@ export default function CaseStudyPage() {
     const heroImageRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
+        // Enforce scroll to top immediately
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
         window.scrollTo(0, 0);
+
+        // Safety timeout in case of layout shifts
+        const timeout = setTimeout(() => {
+            window.scrollTo(0, 0);
+        }, 50);
+
+        return () => clearTimeout(timeout);
     }, []);
 
     gsap.registerPlugin(ScrollTrigger);

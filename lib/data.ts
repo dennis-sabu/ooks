@@ -54,7 +54,7 @@ export const PROJECTS: Project[] = [
         client: "Hackathon Project",
         services: "Web Development, UI Design",
         year: "2025",
-        liveUrl: "https://esp31.vercel.app/",
+        liveUrl: "https://esp31x.vercel.app/",
         challenge: "During medical emergencies, seconds count. However, critical patient data is often siloed across different hospital systems or physical paper records, making it difficult for first responders and doctors to access vital history, allergies, and current medications instantly. This fragmentation can lead to delayed treatment and preventable errors.",
         solution: "MediLink was prototyped as a centralized, emergency-first dashboard that aggregates essential patient data into a clean, readable interface. Designed for speed and clarity, the UI prioritizes visibility and quick navigation. We implemented secure data handling patterns and responsive layouts to ensure the system is accessible on tablets and hospital workstations alike, providing a unified view that can save lives.",
         image: "/medilink.png"
@@ -68,7 +68,7 @@ export const PROJECTS: Project[] = [
         client: "Hackathon Project",
         services: "Web App Development",
         year: "2025",
-        liveUrl: "https://esv31x.vercel.app/",
+        liveUrl: "https://esv31.vercel.app/",
         challenge: "While MediLink handles emergency access, day-to-day health management remains a chore for patients. Tracking medications, appointments, and symptom history is often done via loose papers or forgotten entirely, leading to poor adherence to treatment plans and disjointed long-term care.",
         solution: "MediTrack serves as the patient-facing companion to the MediLink ecosystem. It is a minimal, tracking-focused web application that makes logging daily health metrics effortless. With a focus on large tap targets and clear typography, it encourages daily engagement. The data flows securely into the broader medical record system, bridging the gap between daily patient habits and clinical oversight.",
         image: "/meditrack.png"
