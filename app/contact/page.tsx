@@ -90,9 +90,9 @@ export default function ContactPage() {
                         <div className="space-y-4">
                             <h3 className="font-mono text-xs text-accent1 mb-4 uppercase tracking-widest">[ SOCIALS ]</h3>
                             <div className="flex flex-col items-start gap-2 font-mono text-zinc-400 text-sm">
-                                <a href="#" className="hover:text-white hover:translate-x-2 transition-transform duration-300">LINKEDIN ↗</a>
-                                <a href="#" className="hover:text-white hover:translate-x-2 transition-transform duration-300">GITHUB ↗</a>
-                                <a href="#" className="hover:text-white hover:translate-x-2 transition-transform duration-300">INSTAGRAM ↗</a>
+                                <a href="https://www.linkedin.com/in/dennis-sabu-0916a3326/" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:translate-x-2 transition-transform duration-300">LINKEDIN ↗</a>
+                                <a href="https://github.com/dennis-sabu" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:translate-x-2 transition-transform duration-300">GITHUB ↗</a>
+                                <a href="https://instagram.com/dennis_sabu" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:translate-x-2 transition-transform duration-300">INSTAGRAM ↗</a>
                             </div>
                         </div>
                     </div>
