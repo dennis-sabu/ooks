@@ -99,7 +99,7 @@ export default function Hero() {
                 </div>
                 <h1 ref={textRef} className="font-syne text-4xl sm:text-7xl md:text-9xl font-bold leading-none tracking-tighter mix-blend-difference px-4">
                     {name.split("").map((char, i) => (
-                        <span key={i} className="char inline-block opacity-0">{char === " " ? "\u00A0" : char}</span>
+                        <span key={i} className="char inline-block opacity-0 will-change-transform will-change-opacity">{char === " " ? "\u00A0" : char}</span>
                     ))}
                 </h1>
                 <p className={cn("mt-6 md:mt-8 font-inter text-zinc-400 text-sm md:text-base max-w-xs md:max-w-xl mx-auto transition-all duration-1000 delay-1500 px-4", showContent ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10")}>

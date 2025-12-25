@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { cn } from "@/lib/utils";
 
 const COMMANDS = {
@@ -18,18 +18,14 @@ export default function AITerminal() {
     const sectionRef = useRef<HTMLElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
 
-    // Scroll to terminal section on mount
-    useEffect(() => {
-        // Small timeout to ensure layout is ready
-        const timer = setTimeout(() => {
-            if (sectionRef.current) {
-                sectionRef.current.scrollIntoView({ behavior: "instant", block: "center" });
-            }
-            if (inputRef.current) {
-                inputRef.current.focus({ preventScroll: true });
-            }
-        }, 100);
-        return () => clearTimeout(timer);
+    // Initial scroll position - Instant
+    useLayoutEffect(() => {
+        if (sectionRef.current) {
+            sectionRef.current.scrollIntoView({ behavior: "instant", block: "center" });
+        }
+        if (inputRef.current) {
+            inputRef.current.focus({ preventScroll: true });
+        }
     }, []);
     // ...
     {/* Terminal Header */ }

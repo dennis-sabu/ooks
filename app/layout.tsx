@@ -21,8 +21,31 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dennissabu.pages.dev"),
   title: "Dennis Sabu | Creative Developer & Designer",
-  description: "Web & App Developer, UI/UX Designer, and Artist from Idukki, Kerala.",
+  description: "Web & App Developer, UI/UX Designer, and Artist from Idukki, Kerala. Crafting immersive digital experiences.",
+  openGraph: {
+    title: "Dennis Sabu | Creative Developer & Designer",
+    description: "Web & App Developer, UI/UX Designer, and Artist from Idukki, Kerala.",
+    url: "https://dennissabu.pages.dev",
+    siteName: "Dennis Sabu Portfolio",
+    images: [
+      {
+        url: "/prof.png",
+        width: 1200,
+        height: 630,
+        alt: "Dennis Sabu Portfolio",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dennis Sabu | Creative Developer & Designer",
+    description: "Web & App Developer, UI/UX Designer, and Artist from Idukki, Kerala.",
+    images: ["/prof.png"],
+  },
 };
 
 import SmoothScroll from "@/components/providers/SmoothScroll";

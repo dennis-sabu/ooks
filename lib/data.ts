@@ -110,7 +110,7 @@ export const PROJECTS: Project[] = [
         client: "Self",
         services: "UI Design, Frontend Development",
         year: "2025",
-        liveUrl: "https://dennissabu.vercel.app/",
+        liveUrl: "https://dennis-smoky.vercel.app/",
         challenge: "Designing a portfolio for oneself is often the hardest project. The challenge was to present a diverse range of technical skills—from backend logic to creative frontend motion—without overwhelming the visitor or cluttering the visual hierarchy.",
         solution: "V1 Portfolio stands as a testament to 'less is more'. Using a stark black-and-white palette, it puts typography and motion at the forefront. Every transition is carefully timed to guide the user's eye. It serves not just as a gallery of work, but as a demonstration of the developer's philosophy: that code should be invisible, leaving only the experience behind.",
         image: "/portfolio.png",
@@ -125,7 +125,7 @@ export const PROJECTS: Project[] = [
         client: "Self",
         services: "UI Design, Frontend Development",
         year: "2025",
-        liveUrl: "https://dennis-smoky.vercel.app/", // "Modern UI Portfolio" url used here as requested template
+        liveUrl: "https://dennissabu.vercel.app/", // "Modern UI Portfolio" url used here as requested template
         challenge: "Creative professionals often struggle to balance personality with professionalism. The goal was to create a secondary design language that offered a different 'flavor'—more experimental and grid-breaking—while retaining the core usability principles of V1.",
         solution: "V2 pushes the boundaries of standard web layouts. It employs asymmetrical grids, aggressive negative space, and experimental navigation patterns. It's designed for those who want to make a bold statement immediately. Dark modes are deeper, font pairings are more daring, and the overall feel is distinctly 'editorial'.",
         image: "/portfoli2.png",

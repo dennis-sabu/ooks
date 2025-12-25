@@ -1,7 +1,5 @@
 "use client";
 
-export const runtime = 'edge';
-
 import Navigation from "@/components/nav/Navigation";
 import { PROJECTS } from "@/lib/data";
 import Image from "next/image";
@@ -150,34 +148,40 @@ export default function CaseStudyPage() {
                         </div>
                     </div>
 
-                    {/* Hero Image */}
-                    <div className="hero-image relative w-full rounded-3xl overflow-hidden bg-zinc-900 border border-white/5">
-                        <div
-                            ref={heroImageRef}
-                            className={`relative ${isApp ? 'py-12 md:py-20 flex items-center justify-center bg-zinc-900' : 'aspect-video'}`}
-                        >
-                            {/* For App: Show image contained/centered to look like a phone */}
-                            {isApp ? (
-                                <div className="relative w-[60%] md:w-[28%] aspect-[9/19] rounded-[2.5rem] shadow-[0_0_50px_-12px_rgba(255,255,255,0.1)] border-[8px] border-zinc-800 overflow-hidden bg-black">
+                    {/* Hero Image - Hidden for KeepUp App as requested */}
+                    {slug !== 'keepup-app' && (
+                        <div className="hero-image relative w-full rounded-3xl overflow-hidden bg-zinc-900 border border-white/5">
+                            <div
+                                ref={heroImageRef}
+                                className={`relative ${isApp ? 'py-12 md:py-20 flex items-center justify-center bg-zinc-900' : 'aspect-video'}`}
+                            >
+                                {/* For App: Show image contained/centered to look like a phone */}
+                                {isApp ? (
+                                    <div className="relative w-[60%] md:w-[28%] aspect-[9/19] rounded-[2.5rem] shadow-[0_0_50px_-12px_rgba(255,255,255,0.1)] border-[8px] border-zinc-800 overflow-hidden bg-black">
+                                        <Image
+                                            src={project.image}
+                                            alt={project.project}
+                                            fill
+                                            className="object-cover"
+                                            sizes="(max-width: 768px) 60vw, 30vw"
+                                            priority
+                                        />
+                                        {/* Phone Notch/Bar simulated */}
+                                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/3 h-6 bg-black rounded-b-xl z-10" />
+                                    </div>
+                                ) : (
                                     <Image
                                         src={project.image}
                                         alt={project.project}
                                         fill
-                                        className="object-cover"
+                                        className="object-cover hover:scale-105 transition-transform duration-[2s] ease-out"
+                                        sizes="90vw"
+                                        priority
                                     />
-                                    {/* Phone Notch/Bar simulated */}
-                                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/3 h-6 bg-black rounded-b-xl z-10" />
-                                </div>
-                            ) : (
-                                <Image
-                                    src={project.image}
-                                    alt={project.project}
-                                    fill
-                                    className="object-cover hover:scale-105 transition-transform duration-[2s] ease-out"
-                                />
-                            )}
+                                )}
+                            </div>
                         </div>
-                    </div>
+                    )}
                 </header>
 
                 {/* Narrative Section */}
@@ -223,13 +227,19 @@ export default function CaseStudyPage() {
                         <h2 className="font-syne text-8xl md:text-[10vw] font-bold uppercase opacity-10">Gallery</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                             {project.gallery.map((img, i) => (
-                                <div key={i} className={`relative overflow-hidden rounded-2xl border border-white/5 ${isApp ? 'aspect-[9/16] md:aspect-square flex items-center justify-center bg-zinc-900' : 'aspect-video'}`}>
+                                <div key={i} className={`relative overflow-hidden rounded-3xl border border-white/5 ${isApp ? 'py-12 flex items-center justify-center bg-zinc-900' : 'aspect-video'}`}>
                                     {isApp ? (
-                                        <div className="relative w-[70%] aspect-[9/16]">
-                                            <Image src={img} alt={`Gallery ${i}`} fill className="object-cover rounded-xl shadow-2xl" />
+                                        <div className="relative w-[85%] md:w-[60%] aspect-[9/19] shadow-2xl rounded-[2rem] overflow-hidden border-[6px] border-zinc-800 bg-black">
+                                            <Image
+                                                src={img}
+                                                alt={`Gallery ${i}`}
+                                                fill
+                                                className="object-cover"
+                                                sizes="(max-width: 768px) 80vw, 40vw"
+                                            />
                                         </div>
                                     ) : (
-                                        <Image src={img} alt={`Gallery ${i}`} fill className="object-cover hover:scale-110 transition-transform duration-700" />
+                                        <Image src={img} alt={`Gallery ${i}`} fill className="object-cover hover:scale-105 transition-transform duration-700" sizes="(max-width: 768px) 100vw, 50vw" />
                                     )}
                                 </div>
                             ))}
