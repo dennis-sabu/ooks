@@ -1,0 +1,11 @@
+# robots.txt for Dennis Sabu Portfolio
+# Allow all search engines to crawl everything
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://dennissabu.pages.dev/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1

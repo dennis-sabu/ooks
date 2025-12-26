@@ -9,6 +9,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { ArrowRight, Globe, Code, Cpu } from "lucide-react";
 
+// Note: Metadata export not available in client components
+// SEO handled by og-image and layout metadata
+
 export default function AboutPage() {
     gsap.registerPlugin(ScrollTrigger);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -96,7 +99,7 @@ export default function AboutPage() {
                 <div className="hero-image absolute top-1/2 left-[54%] -translate-x-1/2 -translate-y-1/2 w-[280px] md:w-[380px] aspect-[3/4] z-10 block">
                     <Image
                         src="/me.png"
-                        alt="Dennis Sabu"
+                        alt="Dennis Sabu - Creative Developer and Designer from Idukki, Kerala"
                         fill
                         className="object-cover"
                         priority

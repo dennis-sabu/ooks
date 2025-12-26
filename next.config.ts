@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  trailingSlash: false,
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+  },
   async headers() {
     return [
       {
@@ -31,7 +37,7 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
           },
-          // Content Security Policy - allows your scripts and styles
+          // Content Security Policy - updated to allow Web3Forms
           {
             key: "Content-Security-Policy",
             value: [
@@ -40,10 +46,10 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com",
               "img-src 'self' data: https:",
-              "connect-src 'self'",
+              "connect-src 'self' https://api.web3forms.com",
               "frame-ancestors 'self'",
               "base-uri 'self'",
-              "form-action 'self'",
+              "form-action 'self' https://api.web3forms.com",
             ].join("; "),
           },
           // Enforce HTTPS

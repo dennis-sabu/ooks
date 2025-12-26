@@ -22,8 +22,29 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dennissabu.pages.dev"),
-  title: "Dennis Sabu | Creative Developer & Designer",
-  description: "Web & App Developer, UI/UX Designer, and Artist from Idukki, Kerala. Crafting immersive digital experiences.",
+  title: "Dennis Sabu | Creative Developer & Designer from Kerala, India",
+  description: "Dennis Sabu is a Web & App Developer, UI/UX Designer, and Digital Artist from Idukki, Kerala. Specializing in Next.js, React, Flutter, Three.js, and immersive digital experiences. Available for freelance projects and collaboration.",
+  keywords: [
+    "Dennis Sabu",
+    "Dennis",
+    "Sabu",
+    "Web Developer Kerala",
+    "App Developer Idukki",
+    "UI/UX Designer India",
+    "Creative Developer",
+    "Next.js Developer",
+    "React Developer Kerala",
+    "Flutter Developer",
+    "Three.js Developer",
+    "Web Designer Kerala",
+    "Digital Artist Kerala",
+    "Freelance Developer India",
+    "Portfolio Dennis Sabu",
+    "Dennis Sabu Portfolio",
+  ],
+  authors: [{ name: "Dennis Sabu", url: "https://dennissabu.pages.dev" }],
+  creator: "Dennis Sabu",
+  publisher: "Dennis Sabu",
   robots: {
     index: true,
     follow: true,
@@ -38,9 +59,12 @@ export const metadata: Metadata = {
   verification: {
     google: "L-eXgFA-kxraFaMs_WZDpkZmuBm0kHa5EHqbYmbsN58",
   },
+  alternates: {
+    canonical: "https://dennissabu.pages.dev",
+  },
   openGraph: {
-    title: "Dennis Sabu | Creative Developer & Designer",
-    description: "Web & App Developer, UI/UX Designer, and Artist from Idukki, Kerala.",
+    title: "Dennis Sabu | Creative Developer & Designer from Kerala",
+    description: "Dennis Sabu - Web & App Developer, UI/UX Designer, and Digital Artist from Idukki, Kerala. Crafting immersive digital experiences with Next.js, React, and Three.js.",
     url: "https://dennissabu.pages.dev",
     siteName: "Dennis Sabu Portfolio",
     images: [
@@ -48,22 +72,25 @@ export const metadata: Metadata = {
         url: "/prof.png",
         width: 1200,
         height: 630,
-        alt: "Dennis Sabu Portfolio",
+        alt: "Dennis Sabu - Creative Developer and Designer",
       },
     ],
     locale: "en_US",
-    type: "website",
+    type: "profile",
+    countryName: "India",
   },
   twitter: {
     card: "summary_large_image",
     title: "Dennis Sabu | Creative Developer & Designer",
-    description: "Web & App Developer, UI/UX Designer, and Artist from Idukki, Kerala.",
+    description: "Dennis Sabu - Web & App Developer, UI/UX Designer, and Artist from Idukki, Kerala.",
     images: ["/prof.png"],
+    creator: "@dennis_sabu",
   },
 };
 
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import ConsoleGreeting from "@/components/common/ConsoleGreeting";
+import PersonSchema from "@/components/seo/PersonSchema";
 
 export default function RootLayout({
   children,
@@ -75,7 +102,12 @@ export default function RootLayout({
       <head>
         <meta name="author" content="Dennis Sabu" />
         <meta name="theme-color" content="#000000" />
-        <link rel="canonical" href="https://dennissabu.pages.dev" />
+        <meta name="geo.region" content="IN-KL" />
+        <meta name="geo.placename" content="Idukki, Kerala" />
+        <meta name="geo.position" content="9.9189;77.1025" />
+        <meta name="ICBM" content="9.9189, 77.1025" />
+        <link rel="manifest" href="/manifest.json" />
+        <PersonSchema />
       </head>
       <body className="font-sans bg-black text-white antialiased selection:bg-accent1 selection:text-black">
         <ConsoleGreeting />
