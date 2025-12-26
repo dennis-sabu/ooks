@@ -106,6 +106,7 @@ export default function RootLayout({
         <meta name="geo.placename" content="Idukki, Kerala" />
         <meta name="geo.position" content="9.9189;77.1025" />
         <meta name="ICBM" content="9.9189, 77.1025" />
+        <link rel="icon" href="/favicon.ico" />
         <link rel="manifest" href="/manifest.json" />
         <PersonSchema />
       </head>
