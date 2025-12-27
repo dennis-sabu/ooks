@@ -98,7 +98,7 @@ export default function AboutPage() {
 
                 <div className="hero-image absolute top-1/2 left-[54%] -translate-x-1/2 -translate-y-1/2 w-[280px] md:w-[380px] aspect-[3/4] z-10 block">
                     <Image
-                        src="/me.png"
+                        src="/me.jpg"
                         alt="Dennis Sabu - Creative Developer and Designer from Idukki, Kerala"
                         fill
                         className="object-cover"
@@ -138,7 +138,7 @@ export default function AboutPage() {
                             <span className="text-accent1 italic">BY MEDIUM.</span>
                         </h2>
                         <p className="mt-8 font-inter text-xl md:text-2xl text-zinc-400 max-w-xl">
-                            I don't just write code. I engineer experiences. From the logic of backend systems to the physics of UI interactions.
+                            I don't just write code. I engineer experiences. From the logic of backend systems to the physics of UI interactions.   
                         </p>
                     </div>
                 </div>
