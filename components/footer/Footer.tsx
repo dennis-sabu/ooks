@@ -12,18 +12,17 @@ export default function Footer() {
 
             <div className="container mx-auto px-4 relative z-10 text-center">
                 <h2 className="font-syne text-4xl md:text-9xl font-bold mb-8 md:mb-12 tracking-tighter">
-                    <span className="block text-zinc-800">NEXT</span>
-                    <span className="block text-white">ITERATION?</span>
+                    <span className="block text-zinc-800">WHAT&apos;S</span>
+                    <span className="block text-white">NEXT?</span>
                 </h2>
 
                 <p className="font-inter text-zinc-400 text-lg md:text-xl max-w-xl mx-auto mb-16">
-                    I'm currently opening my terminal for select projects.
-                    If you have a disruption in mind, let's architect it.
+                    I&apos;m currently open for select freelance work. If you have a project meaningful to you, let&apos;s build it together.
                 </p>
 
                 <Link href="/contact" className="group relative px-8 py-4 bg-transparent border border-white/20 rounded-full overflow-hidden hover:border-accent1 transition-colors duration-300 inline-block">
                     <span className="relative z-10 font-mono font-bold group-hover:text-black transition-colors duration-300 flex items-center gap-4">
-                        INITIATE PROTOCOL <span className="text-xl">→</span>
+                        START PROJECT <span className="text-xl">→</span>
                     </span>
                     <div className="absolute inset-0 bg-accent1 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
                 </Link>

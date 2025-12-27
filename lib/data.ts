@@ -18,6 +18,19 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
     {
+        project: "Highrange Updates",
+        id: "00",
+        category: "YouTube Channel Website",
+        layout: "Featured",
+        slug: "highrange-updates",
+        client: "Highrange Updates",
+        services: "Next.js, GSAP, Lenis, YouTube API",
+        year: "2025",
+        challenge: "Designing a digital gateway for the 'Highrange Updates' YouTube channel that captures the essence of Idukki's high ranges. The goal was to create a platform that not only aggregates video content but also serves as a premium travel guide, requiring a seamless integration of video feeds with a high-end, nature-inspired aesthetic.",
+        solution: "Built with Next.js for speed and SEO, the site features a custom YouTube API integration to fetch the latest uploads automatically. We used GSAP and Lenis to create a smooth, premium scrolling experience that mirrors the serene landscapes of the high ranges. The design focuses on visual storytelling, using large imagery and immersed animations.",
+        image: "/highrange.png"
+    },
+    {
         project: "NoteBin",
         id: "01",
         category: "Web Application",
@@ -125,7 +138,7 @@ export const PROJECTS: Project[] = [
         client: "Self",
         services: "UI Design, Frontend Development",
         year: "2025",
-        liveUrl: "https://dennissabu.vercel.app/", // "Modern UI Portfolio" url used here as requested template
+        liveUrl: "https://dennissabu.vercel.app/",
         challenge: "Creative professionals often struggle to balance personality with professionalism. The goal was to create a secondary design language that offered a different 'flavor'—more experimental and grid-breaking—while retaining the core usability principles of V1.",
         solution: "V2 pushes the boundaries of standard web layouts. It employs asymmetrical grids, aggressive negative space, and experimental navigation patterns. It's designed for those who want to make a bold statement immediately. Dark modes are deeper, font pairings are more daring, and the overall feel is distinctly 'editorial'.",
         image: "/portfoli2.png",

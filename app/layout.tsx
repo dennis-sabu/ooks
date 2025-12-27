@@ -26,22 +26,34 @@ export const metadata: Metadata = {
   description: "Dennis Sabu is a Web & App Developer, UI/UX Designer, and Digital Artist from Idukki, Kerala. Specializing in Next.js, React, Flutter, Three.js, and immersive digital experiences. Available for freelance projects and collaboration.",
   keywords: [
     "Dennis Sabu",
-    "Dennis",
-    "Sabu",
+    "Dennis Sabu Portfolio",
+    "Portfolio Dennis Sabu",
+
     "Web Developer Kerala",
-    "App Developer Idukki",
-    "UI/UX Designer India",
+    "Web Developer Idukki",
+    "Freelance Web Developer India",
+    "Freelancer in Idukki",
+    "Remote Web Developer India",
+
+    "Frontend Developer",
+    "Full Stack Developer",
     "Creative Developer",
+
     "Next.js Developer",
     "React Developer Kerala",
     "Flutter Developer",
     "Three.js Developer",
+
+    "UI UX Designer India",
     "Web Designer Kerala",
-    "Digital Artist Kerala",
-    "Freelance Developer India",
-    "Portfolio Dennis Sabu",
-    "Dennis Sabu Portfolio",
+    "Modern Web Developer Portfolio",
+    "App Developer Kerala",
+
+    "Performance Optimized Websites",
+    "Responsive Web Design",
+    "Modern Web Applications"
   ],
+
   authors: [{ name: "Dennis Sabu", url: "https://dennissabu.pages.dev" }],
   creator: "Dennis Sabu",
   publisher: "Dennis Sabu",
