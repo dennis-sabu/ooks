@@ -11,9 +11,13 @@ const COMMANDS = {
 };
 
 
+const INITIAL_MESSAGE = "Welcome to Dennis Sabu's Neural Interface. Type '/help' for options.";
+const DISCLAIMER = "# Visual terminal interface only — no commands are executed";
+
 export default function AITerminal() {
-    const [history, setHistory] = useState<string[]>(["Welcome to Dennis Sabu's Neural Interface. Type '/help' for options."]);
+    const [history, setHistory] = useState<string[]>([DISCLAIMER, INITIAL_MESSAGE]);
     const [input, setInput] = useState("");
+    const [hasInteracted, setHasInteracted] = useState(false);
     const scrollRef = useRef<HTMLDivElement>(null);
     const sectionRef = useRef<HTMLElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -23,18 +27,15 @@ export default function AITerminal() {
         if (sectionRef.current) {
             sectionRef.current.scrollIntoView({ behavior: "instant", block: "center" });
         }
-        if (inputRef.current) {
-            inputRef.current.focus({ preventScroll: true });
-        }
     }, []);
-    // ...
-    {/* Terminal Header */ }
-    <div className="flex items-center gap-2 px-4 py-3 bg-zinc-900 border-b border-zinc-800">
-        <div className="w-3 h-3 rounded-full bg-red-500" />
-        <div className="w-3 h-3 rounded-full bg-yellow-500" />
-        <div className="w-3 h-3 rounded-full bg-green-500" />
-        <span className="ml-2 text-zinc-500 text-xs truncate">user@dennis-sabu:~</span>
-    </div>
+
+    const handleTerminalClick = () => {
+        setHasInteracted(true);
+        // Only focus if on desktop to avoid accidental keyboard opening on mobile scroll
+        if (typeof window !== "undefined" && window.innerWidth > 768 && inputRef.current) {
+            inputRef.current.focus();
+        }
+    };
 
     useEffect(() => {
         if (scrollRef.current) {
@@ -53,7 +54,7 @@ export default function AITerminal() {
 
         // Command Logic
         if (cmd === "clear") {
-            setHistory(["Welcome to Dennis Sabu's Neural Interface. Type '/help' for options."]);
+            setHistory([DISCLAIMER, INITIAL_MESSAGE]);
             setInput("");
             return;
         }
@@ -77,7 +78,10 @@ export default function AITerminal() {
                 </p>
             </div>
 
-            <div className="w-full max-w-2xl bg-black border border-zinc-800 rounded-xl overflow-hidden shadow-2xl font-mono text-sm mx-4">
+            <div
+                onClick={handleTerminalClick}
+                className="w-full max-w-2xl bg-black border border-zinc-800 rounded-xl overflow-hidden shadow-2xl font-mono text-sm mx-4 cursor-text"
+            >
                 {/* Terminal Header */}
                 <div className="flex items-center gap-2 px-4 py-3 bg-zinc-900 border-b border-zinc-800">
                     <div className="w-3 h-3 rounded-full bg-red-500" />
@@ -94,7 +98,7 @@ export default function AITerminal() {
                     {history.map((line, i) => (
                         <div key={i} className={cn(
                             "break-words whitespace-pre-wrap",
-                            line.startsWith(">") ? "text-accent1" : "text-zinc-300"
+                            line.startsWith(">") ? "text-accent1" : (line.startsWith("#") ? "text-zinc-500 italic" : "text-zinc-300")
                         )}>
                             {line}
                         </div>
@@ -109,8 +113,12 @@ export default function AITerminal() {
                         type="text"
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
-                        className="flex-1 bg-transparent border-none outline-none text-white placeholder-zinc-700"
-                        placeholder="Type a command..."
+                        onFocus={() => setHasInteracted(true)}
+                        className={cn(
+                            "flex-1 bg-transparent border-none outline-none text-white placeholder-zinc-700",
+                            !hasInteracted && "caret-transparent"
+                        )}
+                        placeholder={hasInteracted ? "Type a command..." : "Click to interact..."}
                     />
                 </form>
             </div>
