@@ -77,7 +77,7 @@ export default function Navigation() {
                 </nav>
 
                 <div className="menu-item mt-16 pt-8 border-t border-white/10 flex justify-between font-mono text-sm text-zinc-500 uppercase tracking-widest">
-                    <span>Coordinates: 34.0522° N, 118.2437° W</span>
+                    <span>Coordinates: 10.8505° N, 76.2711° E</span>
                     <span>Sys.Status: ONLINE</span>
                 </div>
             </div>
