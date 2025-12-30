@@ -55,13 +55,13 @@ export default function WorkCard({ project }: WorkCardProps) {
 
                 {/* Image Container - UNIFORM ASPECT RATIO */}
                 {/* Always use a wide aspect ratio for consistency */}
-                <div className="relative overflow-hidden rounded-2xl bg-zinc-900 border border-white/5 transition-transform duration-700 ease-out group-hover:scale-[0.98] aspect-[16/10] w-full">
+                <div className="relative overflow-hidden rounded-2xl bg-zinc-900 border border-white/5 aspect-[16/10] w-full">
 
                     <Image
                         src={project.image}
                         alt={project.project}
                         fill
-                        className={`object-cover transition-transform duration-1000 ease-out group-hover:scale-110 ${project.imageFit || 'object-center'}`}
+                        className={`object-cover transition-transform duration-1000 ease-out ${project.imageFit || 'object-center'}`}
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
 

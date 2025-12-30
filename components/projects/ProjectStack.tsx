@@ -42,7 +42,7 @@ function ProjectCard({ project, index }: { project: any, index: number }) {
     const accentColor = colors[index % colors.length];
 
     return (
-        <div className="sticky top-16 md:top-20 min-h-[70vh] md:min-h-[600px] w-full bg-zinc-900 border border-white/10 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl transition-transform duration-500 hover:scale-[1.01] md:hover:scale-[1.02] origin-top group">
+        <div className="sticky top-16 md:top-20 min-h-[70vh] md:min-h-[600px] w-full bg-zinc-900 border border-white/10 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl transition-transform duration-500 origin-top group">
             <div className="grid grid-cols-1 lg:grid-cols-2 h-full">
 
                 {/* Content Side */}
@@ -77,12 +77,12 @@ function ProjectCard({ project, index }: { project: any, index: number }) {
                 </div>
 
                 {/* Visual Side */}
-                <div className="relative h-[300px] lg:h-full min-h-[300px] bg-zinc-800 order-1 lg:order-2 overflow-hidden group-hover:opacity-90 transition-opacity">
+                <div className="relative h-[300px] lg:h-full min-h-[300px] bg-zinc-800 order-1 lg:order-2 overflow-hidden transition-opacity">
                     <Image
                         src={project.image}
                         alt={project.project}
                         fill
-                        className={`object-cover transition-transform duration-700 group-hover:scale-105 ${project.imageFit || 'object-center'}`}
+                        className={`object-cover transition-transform duration-700 ${project.imageFit || 'object-center'}`}
                         sizes="(max-width: 768px) 100vw, 50vw"
                     />
 

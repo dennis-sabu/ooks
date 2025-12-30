@@ -26,6 +26,7 @@ export const PROJECTS: Project[] = [
         client: "Highrange Updates",
         services: "Next.js, GSAP, Lenis, YouTube API",
         year: "2025",
+        liveUrl: "https://highrangeupdates.pages.dev/",
         challenge: "Designing a digital gateway for the 'Highrange Updates' YouTube channel that captures the essence of Idukki's high ranges. The goal was to create a platform that not only aggregates video content but also serves as a premium travel guide, requiring a seamless integration of video feeds with a high-end, nature-inspired aesthetic.",
         solution: "Built with Next.js for speed and SEO, the site features a custom YouTube API integration to fetch the latest uploads automatically. We used GSAP and Lenis to create a smooth, premium scrolling experience that mirrors the serene landscapes of the high ranges. The design focuses on visual storytelling, using large imagery and immersed animations.",
         image: "/highrange.webp"
