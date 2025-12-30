@@ -138,7 +138,7 @@ export default function AboutPage() {
                             <span className="text-accent1 italic">BY MEDIUM.</span>
                         </h2>
                         <p className="mt-8 font-inter text-xl md:text-2xl text-zinc-400 max-w-xl">
-                            I don't just write code. I engineer experiences. From the logic of backend systems to the physics of UI interactions.   
+                            I don't just write code. I engineer experiences. From the logic of backend systems to the physics of UI interactions.
                         </p>
                     </div>
                 </div>
@@ -155,14 +155,14 @@ export default function AboutPage() {
                                 <Code size={32} />
                             </div>
                             <h3 className="font-syne text-3xl md:text-4xl font-bold">Development</h3>
-                            <p className="font-mono text-zinc-500 text-sm">Next.js, React, Node, Python, Flutter</p>
+                            <p className="font-mono text-zinc-500 text-sm">Next.js, React, Node, Python, Flutter, Java, C,TypeScript, JavaScript</p>
                         </div>
                         <div className="space-y-4 group md:mt-20">
                             <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center border border-white/10 group-hover:bg-accent1 group-hover:text-black transition-colors duration-300">
                                 <Globe size={32} />
                             </div>
                             <h3 className="font-syne text-3xl md:text-4xl font-bold">Digital Art</h3>
-                            <p className="font-mono text-zinc-500 text-sm">Three.js, WebGL, Shader Programming</p>
+                            <p className="font-mono text-zinc-500 text-sm">Figma, WebGL, Shader Programming</p>
                         </div>
                         <div className="space-y-4 group">
                             <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center border border-white/10 group-hover:bg-accent1 group-hover:text-black transition-colors duration-300">

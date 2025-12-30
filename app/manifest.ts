@@ -4,7 +4,7 @@ export const runtime = 'edge';
 
 export default function manifest(): MetadataRoute.Manifest {
     return {
-        name: 'Dennis Sabu - Creative Developer & Designer',
+        name: 'Dennis Sabu - Developer & Designer',
         short_name: 'Dennis Sabu',
         description: 'Portfolio of Dennis Sabu - Web & App Developer, UI/UX Designer, and Artist from Kerala',
         start_url: '/',

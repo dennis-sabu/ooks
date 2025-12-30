@@ -4,18 +4,17 @@ import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { cn } from "@/lib/utils";
 
 const COMMANDS = {
-    help: "Available commands: /stack, /about, /contact, /clear",
+    help: "Available commands: /about,/stack,/contact,/clear",
     about: "Dennis Sabu: Electronics & Computer Engineering Student. Developer. Designer. Artist.",
     contact: "Location: Idukki, Kerala, India | Email: dennissabu412@gmail.com",
-    stack: "CORE: Next.js 14 | STYLE: Tailwind + GSAP | TYPE: TypeScript | DEPLOY: Cloudflare, AWS, Hostinger, Vercel"
+    stack: "CORE: Next.js | STYLE: Tailwind + GSAP | DESIGN: Figma | PROGRAMMING: TypeScript,Python,JavaScript,JAVA,C | DEPLOY: Cloudflare, AWS, Hostinger, Vercel"
 };
 
 
 const INITIAL_MESSAGE = "Welcome to Dennis Sabu's Neural Interface. Type '/help' for options.";
-const DISCLAIMER = "# Visual terminal interface only — no commands are executed";
 
 export default function AITerminal() {
-    const [history, setHistory] = useState<string[]>([DISCLAIMER, INITIAL_MESSAGE]);
+    const [history, setHistory] = useState<string[]>([INITIAL_MESSAGE]);
     const [input, setInput] = useState("");
     const [hasInteracted, setHasInteracted] = useState(false);
     const scrollRef = useRef<HTMLDivElement>(null);
@@ -54,7 +53,7 @@ export default function AITerminal() {
 
         // Command Logic
         if (cmd === "clear") {
-            setHistory([DISCLAIMER, INITIAL_MESSAGE]);
+            setHistory([INITIAL_MESSAGE]);
             setInput("");
             return;
         }
