@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://dennissabu.pages.dev"),
   title: "Dennis Sabu",
-  description: "Dennis Sabu is a Web & App Developer, UI/UX Designer, and Digital Artist from Idukki, Kerala. Specializing in Next.js, React, Flutter, Three.js, and immersive digital experiences. Available for freelance projects and collaboration.",
+  description: "Dennis Sabu is a Web & App Developer, UI/UX Designer, and Electronics & Computer Engineering student from Idukki, Kerala. Specializing in Next.js, React, Flutter, and Three.js. Available for freelance projects and collaboration.",
   keywords: [
     "Dennis Sabu",
     "Dennis Sabu Portfolio",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 
     "Frontend Developer",
     "Full Stack Developer",
-    "Creative Developer",
+    "Software Developer",
 
     "Next.js Developer",
     "React Developer Kerala",
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Dennis Sabu | Developer & Designer from Kerala",
-    description: "Dennis Sabu - Web & App Developer, UI/UX Designer, and Digital Artist from Idukki, Kerala. Crafting immersive digital experiences with Next.js, React, and Three.js.",
+    description: "Dennis Sabu - Web & App Developer, UI/UX Designer, and Electronics & Computer Engineering student from Idukki, Kerala. Building modern digital experiences with Next.js, React, and Three.js.",
     url: "https://dennissabu.pages.dev",
     siteName: "Dennis Sabu Portfolio",
     images: [

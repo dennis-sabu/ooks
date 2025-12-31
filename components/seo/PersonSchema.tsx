@@ -9,8 +9,8 @@ export default function PersonSchema() {
         "familyName": "Sabu",
         "url": "https://dennissabu.pages.dev",
         "image": "https://dennissabu.pages.dev/prof.png",
-        "jobTitle": ["Creative Developer", "Web Developer", "UI/UX Designer", "Software Engineer"],
-        "description": "Web & App Developer, UI/UX Designer, and Artist from Idukki, Kerala. Crafting immersive digital experiences with Next.js, React, Flutter, and Three.js.",
+        "jobTitle": ["Web Developer", "App Developer", "UI/UX Designer", "Software Engineer"],
+        "description": "Web & App Developer, UI/UX Designer, and Electronics & Computer Engineering student from Idukki, Kerala. Building modern digital experiences with Next.js, React, Flutter, and Three.js.",
         "alumniOf": {
             "@type": "EducationalOrganization",
             "name": "Engineering College"

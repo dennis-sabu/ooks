@@ -11,7 +11,7 @@ export default function SkillsBento() {
                 </h2>
                 <p className="font-inter text-zinc-400 text-base md:text-lg max-w-2xl">
                     Currently pursuing B.Tech in Electronics & Computer Engineering.
-                    I blend technical precision with artistic intuition to build immersive digital experiences.
+                    I combine technical precision with design thinking to build polished digital experiences.
                 </p>
             </div>
 

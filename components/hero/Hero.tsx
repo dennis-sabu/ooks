@@ -103,7 +103,7 @@ export default function Hero() {
                     ))}
                 </h1>
                 <p className={cn("mt-6 md:mt-8 font-inter text-zinc-400 text-sm md:text-base max-w-xs md:max-w-xl mx-auto transition-all duration-1000 delay-1500 px-4", showContent ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10")}>
-                    Dennis Sabu - Creative Developer, Engineer & Digital Artist from Idukki, Kerala.
+                    Dennis Sabu - Web & App Developer, UI/UX Designer & Engineering Student from Idukki, Kerala.
                 </p>
 
                 <div className={cn("mt-8 md:mt-12 transition-all duration-1000 delay-[2000ms]", showContent ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10")}>

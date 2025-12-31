@@ -99,7 +99,7 @@ export default function AboutPage() {
                 <div className="hero-image absolute top-1/2 left-[54%] -translate-x-1/2 -translate-y-1/2 w-[280px] md:w-[380px] aspect-[3/4] z-10 block">
                     <Image
                         src="/me.webp"
-                        alt="Dennis Sabu - Creative Developer and Designer from Idukki, Kerala"
+                        alt="Dennis Sabu - Web & App Developer and UI/UX Designer from Idukki, Kerala"
                         fill
                         className="object-cover"
                         priority

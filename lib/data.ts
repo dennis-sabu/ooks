@@ -28,7 +28,7 @@ export const PROJECTS: Project[] = [
         year: "2025",
         liveUrl: "https://highrangeupdates.pages.dev/",
         challenge: "Designing a digital gateway for the 'Highrange Updates' YouTube channel that captures the essence of Idukki's high ranges. The goal was to create a platform that not only aggregates video content but also serves as a premium travel guide, requiring a seamless integration of video feeds with a high-end, nature-inspired aesthetic.",
-        solution: "Built with Next.js for speed and SEO, the site features a custom YouTube API integration to fetch the latest uploads automatically. We used GSAP and Lenis to create a smooth, premium scrolling experience that mirrors the serene landscapes of the high ranges. The design focuses on visual storytelling, using large imagery and immersed animations.",
+        solution: "Built with Next.js for speed and SEO, the site features a custom YouTube API integration to fetch the latest uploads automatically. We used GSAP and Lenis to create a smooth, premium scrolling experience that mirrors the serene landscapes of the high ranges. The design focuses on visual storytelling, using large imagery and polished animations.",
         image: "/highrange.webp"
     },
     {
@@ -125,7 +125,7 @@ export const PROJECTS: Project[] = [
         services: "UI Design, Frontend Development",
         year: "2025",
         liveUrl: "https://dennis-smoky.vercel.app/",
-        challenge: "Designing a portfolio for oneself is often the hardest project. The challenge was to present a diverse range of technical skills—from backend logic to creative frontend motion—without overwhelming the visitor or cluttering the visual hierarchy.",
+        challenge: "Designing a portfolio for oneself is often the hardest project. The challenge was to present a diverse range of technical skills—from backend logic to dynamic frontend motion—without overwhelming the visitor or cluttering the visual hierarchy.",
         solution: "V1 Portfolio stands as a testament to 'less is more'. Using a stark black-and-white palette, it puts typography and motion at the forefront. Every transition is carefully timed to guide the user's eye. It serves not just as a gallery of work, but as a demonstration of the developer's philosophy: that code should be invisible, leaving only the experience behind.",
         image: "/portfolio.webp",
         imageFit: "object-left"
@@ -140,7 +140,7 @@ export const PROJECTS: Project[] = [
         services: "UI Design, Frontend Development",
         year: "2025",
         liveUrl: "https://dennissabu.vercel.app/",
-        challenge: "Creative professionals often struggle to balance personality with professionalism. The goal was to create a secondary design language that offered a different 'flavor'—more experimental and grid-breaking—while retaining the core usability principles of V1.",
+        challenge: "Designers and developers often struggle to balance personality with professionalism. The goal was to create a secondary design language that offered a different 'flavor'—more experimental and grid-breaking—while retaining the core usability principles of V1.",
         solution: "V2 pushes the boundaries of standard web layouts. It employs asymmetrical grids, aggressive negative space, and experimental navigation patterns. It's designed for those who want to make a bold statement immediately. Dark modes are deeper, font pairings are more daring, and the overall feel is distinctly 'editorial'.",
         image: "/portfoli2.webp",
         imageFit: "object-left"
