@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: "GPfbNQs-obaGELwDpfobVQ1uTkU20bf-5n5buQXkUec",
+    google: "L-eXgFA-kxraFaMs_WZDpkZmuBm0kHa5EHqbYmbsN58",
   },
   alternates: {
     canonical: "https://dennissabu.pages.dev",
