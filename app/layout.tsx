@@ -98,6 +98,21 @@ export const metadata: Metadata = {
     images: ["/prof.png"],
     creator: "@dennis_sabu",
   },
+  icons: {
+    icon: [
+      { url: '/images/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/images/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/images/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+    other: [
+      {
+        rel: 'apple-touch-icon-precomposed',
+        url: '/images/apple-touch-icon.png',
+      },
+    ],
+  },
 };
 
 import SmoothScroll from "@/components/providers/SmoothScroll";
@@ -118,8 +133,6 @@ export default function RootLayout({
         <meta name="geo.placename" content="Idukki, Kerala" />
         <meta name="geo.position" content="9.9189;77.1025" />
         <meta name="ICBM" content="9.9189, 77.1025" />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="manifest" href="/manifest.json" />
         <PersonSchema />
       </head>
       <body className="font-sans bg-black text-white antialiased selection:bg-accent1 selection:text-black">
