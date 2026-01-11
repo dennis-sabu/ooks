@@ -78,7 +78,7 @@ export default function ContactPage() {
                     {/* Contact Info Side */}
                     <div className="lg:col-span-2 space-y-12">
                         <div className="space-y-4">
-                            <h3 className="font-mono text-xs text-accent1 mb-4 uppercase tracking-widest">[ COORDINATES ]</h3>
+                            <h3 className="font-mono text-xs text-accent1 mb-4 uppercase tracking-widest">[ CONTACT ]</h3>
                             <a href="mailto:dennissabu412@gmail.com" className="block font-syne text-lg md:text-3xl font-bold hover:text-gray-400 transition-colors whitespace-nowrap">
                                 dennissabu412@gmail.com
                             </a>
