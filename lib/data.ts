@@ -74,6 +74,20 @@ export const PROJECTS: Project[] = [
         image: "/medilink.webp"
     },
     {
+        project: "Johns Jose Portfolio",
+        id: "johns-jose-portfolio",
+        category: "Portfolio Website",
+        layout: "Standard",
+        slug: "johns-jose-portfolio",
+        client: "Johns Jose",
+        services: "Web Development, UI/UX, YouTube API",
+        year: "2026",
+        liveUrl: "https://johns-ruby.vercel.app/",
+        challenge: "Creating a standout portfolio that effectively showcases the diverse skillset of a developer while maintaining a clean, modern aesthetic.",
+        solution: "A sleek, high-performance portfolio website built with modern web technologies. It features smooth transitions, a curated selection of projects, and a focus on user experience.",
+        image: "/johns.webp"
+    },
+    {
         project: "MediTrack",
         id: "06",
         category: "Hackathon Project",
