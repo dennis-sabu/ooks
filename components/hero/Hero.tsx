@@ -4,117 +4,170 @@ import { useRef, useEffect, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 export default function Hero() {
     const containerRef = useRef<HTMLDivElement>(null);
-    const textRef = useRef<HTMLHeadingElement>(null);
-    const cursorRef = useRef<HTMLDivElement>(null);
-    const [showContent, setShowContent] = useState(false);
+    const bgRef = useRef<HTMLDivElement>(null);
+    const contentRef = useRef<HTMLDivElement>(null);
+    const ringsRef = useRef<HTMLDivElement>(null);
+    const clockRef = useRef<HTMLDivElement>(null);
+    const scrollRef = useRef<HTMLDivElement>(null);
 
-    // Split text for particle effect
-    const name = "DENNIS SABU";
+    const [time, setTime] = useState("");
+
+    // Initial Time Update
+    useEffect(() => {
+        const updateTime = () => {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            setTime(`${hours}:${minutes}:${seconds}`);
+        };
+        updateTime();
+        const interval = setInterval(updateTime, 1000);
+        return () => clearInterval(interval);
+    }, []);
 
     useGSAP(() => {
         gsap.registerPlugin(ScrollTrigger);
 
-        const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: containerRef.current,
-                start: "top bottom", // Starts when top of hero hits bottom of viewport (when scrolling up to it)
-                end: "bottom top",
-                toggleActions: "play none none reset", // Plays on enter, resets on leave (scrolling past it)
-                onLeaveBack: () => setShowContent(false)
-            }
-        });
+        // Initial Entrance Animations
+        const tl = gsap.timeline();
 
-        // Ensure state is reset at start of animation
-        tl.call(() => setShowContent(false));
+        // Subtle scale-down and brightness fade for the background image on page load
+        tl.fromTo(bgRef.current,
+            { scale: 1.15, filter: "brightness(0)", opacity: 0 },
+            { scale: 1, filter: "brightness(1)", opacity: 1, duration: 2.5, ease: "power3.out" }
+        )
+            // Text reveal (slide up 20px, fade in, triggered 0.3s after image appearance starts)
+            .fromTo(".hero-text-reveal",
+                { y: 20, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1, stagger: 0.1, ease: "power2.out" },
+                0.3 // Triggered 0.3s from the start of the timeline
+            )
+            // Radar Rings subtle fade
+            .fromTo(ringsRef.current,
+                { opacity: 0 },
+                { opacity: 0.1, duration: 2, ease: "power2.out" },
+                0.5
+            )
+            // Accents (Clock & Scroll) fade in
+            .fromTo([clockRef.current, scrollRef.current],
+                { opacity: 0 },
+                { opacity: 1, duration: 1, ease: "power2.out" },
+                0.8
+            );
 
-        // Initial cursor pulse
-        tl.to(cursorRef.current, {
-            opacity: 1,
-            repeat: 3,
-            yoyo: true,
-            duration: 0.5,
-            ease: "power1.inOut",
-        });
-
-        // Cursor explodes - The Big Bang
-        tl.to(cursorRef.current, {
-            scale: 5,
-            opacity: 0,
-            duration: 0.4,
-            ease: "expo.out",
-            onComplete: () => setShowContent(true),
-        });
-
-    }, { scope: containerRef });
-
-    useEffect(() => {
-        if (showContent && textRef.current) {
-            const chars = textRef.current.querySelectorAll('.char');
-
-            // Set initial random positions for "Big Bang" feel - chaos to order
-            gsap.set(chars, {
-                x: () => (Math.random() - 0.5) * window.innerWidth,
-                y: () => (Math.random() - 0.5) * window.innerHeight,
-                rotation: () => Math.random() * 720,
-                opacity: 0,
-                scale: 0
+        // Parallax Effect during scroll
+        if (containerRef.current) {
+            // Subtle upward shift for the background to mimic parallax without zooming out of bounds
+            gsap.to(bgRef.current, {
+                yPercent: 8,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: containerRef.current,
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true
+                }
             });
 
-            // Animate to final position - Order from chaos
-            gsap.to(chars, {
-                x: 0,
-                y: 0,
-                rotation: 0,
-                opacity: 1,
-                scale: 1,
-                duration: 2.5,
-                ease: "expo.out",
-                stagger: {
-                    amount: 1,
-                    from: "random"
+            // Fast fade out and transform for main content on scroll down
+            gsap.to(contentRef.current, {
+                y: -50,
+                opacity: 0,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: containerRef.current,
+                    start: "top top",
+                    end: "50% top",
+                    scrub: true
+                }
+            });
+
+            // Accents disappear quickly on scroll
+            gsap.to([clockRef.current, scrollRef.current, ringsRef.current], {
+                opacity: 0,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: containerRef.current,
+                    start: "top top",
+                    end: "20% top",
+                    scrub: true
                 }
             });
         }
-    }, [showContent]);
+    }, { scope: containerRef });
 
     return (
-        <section id="hero" ref={containerRef} className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-black">
-
-            {/* Intro Cursor */}
-            {!showContent && (
-                <div
-                    ref={cursorRef}
-                    className="absolute z-50 w-4 h-4 bg-[#CCFF00] rounded-full shadow-[0_0_20px_#CCFF00]"
-                />
-            )}
-
-            {/* Main Content */}
-            <div className={cn("text-center z-10")}>
-                <div className={cn("mb-4 text-accent2 font-mono text-xs md:text-sm tracking-widest uppercase transition-opacity duration-700 delay-1000", showContent ? "opacity-100" : "opacity-0")}>
-                    Web • App • UI/UX • Art
+        <section ref={containerRef} className="relative h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden bg-black selection:bg-[#D4FF00] selection:text-black">
+            {/* Background Layer */}
+            {/* Using object-top to ensure the entire head and glowing visor have breathing room */}
+            <div className="absolute inset-0 w-full z-0 h-full overflow-hidden bg-black">
+                <div ref={bgRef} className="w-full h-full relative opacity-0">
+                    <Image
+                        src="/hero/hero.webp"
+                        alt="Hero Background"
+                        fill
+                        priority
+                        className="object-cover object-top opacity-90"
+                        quality={100}
+                    />
                 </div>
-                <h1 ref={textRef} className="font-syne text-4xl sm:text-7xl md:text-9xl font-bold leading-none tracking-tighter mix-blend-difference px-4">
-                    {name.split("").map((char, i) => (
-                        <span key={i} className="char inline-block opacity-0 will-change-transform will-change-opacity">{char === " " ? "\u00A0" : char}</span>
-                    ))}
-                </h1>
-                <p className={cn("mt-6 md:mt-8 font-inter text-zinc-400 text-sm md:text-base max-w-xs md:max-w-xl mx-auto transition-all duration-1000 delay-1500 px-4", showContent ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10")}>
-                    Dennis Sabu - Web & App Developer, UI/UX Designer & Engineering Student from Idukki, Kerala.
-                </p>
-
-                <div className={cn("mt-8 md:mt-12 transition-all duration-1000 delay-[2000ms]", showContent ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10")}>
-                    <a href="#terminal" className="group relative px-6 py-3 md:px-8 md:py-4 bg-transparent border border-white/20 rounded-full overflow-hidden hover:border-accent1 transition-colors duration-300 inline-block">
-                        <span className="relative z-10 font-mono text-xs md:text-sm group-hover:text-black transition-colors duration-300">ENTER SYSTEM</span>
-                        <div className="absolute inset-0 bg-accent1 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
-                    </a>
-                </div>
+                {/* Subtle Vignette Overlay */}
+                <div className="absolute inset-0 bg-radial-gradient from-transparent via-black/20 to-black/60 z-10 pointer-events-none" />
             </div>
 
-            {/* Background Grid / Noise - Removed to prevent 404 */}
+            {/* Radar Grid Overlay */}
+            <div ref={ringsRef} className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 opacity-0">
+                <div className="absolute w-[30vh] h-[30vh] min-w-[250px] min-h-[250px] rounded-full border-[0.5px] border-white mix-blend-overlay"></div>
+                <div className="absolute w-[50vh] h-[50vh] min-w-[400px] min-h-[400px] rounded-full border-[0.5px] border-white mix-blend-overlay"></div>
+                <div className="absolute w-[70vh] h-[70vh] min-w-[550px] min-h-[550px] rounded-full border-[0.5px] border-white mix-blend-overlay"></div>
+                <div className="absolute w-[90vh] h-[90vh] min-w-[700px] min-h-[700px] rounded-full border-[0.5px] border-white/50 mix-blend-overlay"></div>
+                <div className="absolute w-[110vh] h-[110vh] min-w-[850px] min-h-[850px] rounded-full border-[0.5px] border-white/30 mix-blend-overlay"></div>
+            </div>
+
+            {/* Subtle Film Grain Noise - Static & Low Opacity */}
+            <div className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-[0.10] mix-blend-overlay" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.95\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")' }}></div>
+
+            {/* Bottom Gradient Overlay (Smooth linear gradient from 60% down into solid black) */}
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[60%] to-black z-0 pointer-events-none" />
+
+            {/* Main Content Layer */}
+            <div ref={contentRef} className="relative z-10 flex flex-col items-center justify-center px-4 w-full max-w-7xl mx-auto pt-24">
+                <h1 className="font-sans text-[2.5rem] xs:text-[3.5rem] sm:text-5xl md:text-[5.5rem] lg:text-[6.5rem] font-medium text-white tracking-tighter leading-[1.05] text-center">
+                    <div className="hero-text-reveal">Imagine a space</div>
+                    <div className="hero-text-reveal">between <span className="text-[#D4FF00] italic pr-1 md:pr-4">vision</span> & impact.</div>
+                </h1>
+
+                <div className="hero-text-reveal mt-8 sm:mt-12 md:mt-16 px-6 py-2 hidden sm:block">
+                    <p className="font-sans font-medium text-white/80 text-sm sm:text-base tracking-wide">
+                        Crafting modern digital experiences with precision.
+                    </p>
+                </div>
+                {/* Mobile version */}
+                <p className="hero-text-reveal sm:hidden mt-8 font-sans font-medium text-white/80 text-sm tracking-wide text-center">
+                    Crafting modern digital experiences with precision.
+                </p>
+            </div>
+
+            {/* Bottom Left Corner: Clock Widget */}
+            <div ref={clockRef} className="absolute bottom-6 md:bottom-10 left-6 md:left-12 z-20 font-mono text-[10px] md:text-xs text-white/50 tracking-widest flex items-center gap-3">
+                <div className="w-1.5 h-1.5 rounded-full bg-[#D4FF00] shadow-[0_0_8px_#D4FF00]"></div>
+                {time ? `${time} LOCAL` : "LOADING..."}
+            </div>
+
+            {/* Bottom Center: Scroll indicator */}
+            <div ref={scrollRef} className="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer hover:text-[#D4FF00] transition-colors group" onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}>
+                <div className="w-[1px] h-8 md:h-12 bg-gradient-to-b from-transparent via-white/50 to-white/10 group-hover:via-[#D4FF00] transition-all mb-4 overflow-hidden relative">
+                    <div className="absolute top-0 left-0 w-full h-[50%] bg-white group-hover:bg-[#D4FF00] animate-[shimmer_1.5s_infinite]" />
+                </div>
+                <span className="font-sans text-[9px] md:text-[10px] uppercase tracking-[0.3em] text-white/50 group-hover:text-[#D4FF00]">
+                    Scroll to explore &darr;
+                </span>
+            </div>
         </section>
     );
 }

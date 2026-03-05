@@ -8,6 +8,13 @@
   --font-syne: var(--font-syne);
   --font-inter: var(--font-inter);
   --font-mono: var(--font-jetbrains);
+
+  --animate-shimmer: shimmer 1.5s infinite;
+
+  @keyframes shimmer {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(200%); }
+  }
 }
 
 /* Smooth Scroll (Lenis) recommended styles */

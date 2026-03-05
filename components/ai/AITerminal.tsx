@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useLayoutEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { cn } from "@/lib/utils";
 
 const COMMANDS = {
@@ -20,13 +20,6 @@ export default function AITerminal() {
     const scrollRef = useRef<HTMLDivElement>(null);
     const sectionRef = useRef<HTMLElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
-
-    // Initial scroll position - Instant
-    useLayoutEffect(() => {
-        if (sectionRef.current) {
-            sectionRef.current.scrollIntoView({ behavior: "instant", block: "center" });
-        }
-    }, []);
 
     const handleTerminalClick = () => {
         setHasInteracted(true);

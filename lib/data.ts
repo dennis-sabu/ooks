@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
         client: "Johns Jose",
         services: "Web Development, UI/UX, YouTube API",
         year: "2026",
-        liveUrl: "https://johns-ruby.vercel.app/",
+        liveUrl: "https://johnsjoseweb.vercel.app/",
         challenge: "Creating a standout portfolio that effectively showcases the diverse skillset of a developer while maintaining a clean, modern aesthetic.",
         solution: "A sleek, high-performance portfolio website built with modern web technologies. It features smooth transitions, a curated selection of projects, and a focus on user experience.",
         image: "/johns.webp"
@@ -168,7 +168,7 @@ export const PROJECTS: Project[] = [
         client: "Self",
         services: "UI Design, Frontend Development",
         year: "2025",
-        liveUrl: "https://dennis-smoky.vercel.app/",
+        liveUrl: "https://world-news-pi.vercel.app/",
         challenge: "Exploring the intersection of brutalism and modern interactivity. The challenge was to create a layout that feels raw and unpolished yet performs with silky smoothness on all devices.",
         solution: "This concept project explores extreme typography and 'anti-design' trends. It prioritizes visual impact over convention, using overlapping elements and marquee text to create energy. Under the hood, however, it remains strictly performant Next.js code, proving that experimental visuals don't have to sacrifice speed.",
         image: "/news.webp"
