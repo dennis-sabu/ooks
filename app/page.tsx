@@ -1,4 +1,5 @@
 import Hero from "@/components/hero/Hero";
+import ScrollRevealSection from "@/components/hero/ScrollRevealSection";
 import SkillsBento from "@/components/bento/SkillsBento";
 import ProjectStack from "@/components/projects/ProjectStack";
 import AITerminal from "@/components/ai/AITerminal";
@@ -10,6 +11,7 @@ export default function Home() {
     <main className="min-h-screen bg-black">
       <Navigation />
       <Hero />
+      <ScrollRevealSection />
       <SkillsBento />
       <ProjectStack />
       <AITerminal />

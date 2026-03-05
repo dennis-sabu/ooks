@@ -53,8 +53,8 @@ export default function Hero() {
                 { opacity: 0.1, duration: 2, ease: "power2.out" },
                 0.5
             )
-            // Accents (Clock & Scroll) fade in
-            .fromTo([clockRef.current, scrollRef.current],
+            // Accents (Clock, EST, & Scroll) fade in
+            .fromTo([clockRef.current, scrollRef.current, ".est-text"],
                 { opacity: 0 },
                 { opacity: 1, duration: 1, ease: "power2.out" },
                 0.8
@@ -88,7 +88,7 @@ export default function Hero() {
             });
 
             // Accents disappear quickly on scroll
-            gsap.to([clockRef.current, scrollRef.current, ringsRef.current], {
+            gsap.to([ringsRef.current], {
                 opacity: 0,
                 ease: "none",
                 scrollTrigger: {
@@ -102,7 +102,7 @@ export default function Hero() {
     }, { scope: containerRef });
 
     return (
-        <section ref={containerRef} className="relative h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden bg-black selection:bg-[#D4FF00] selection:text-black">
+        <section ref={containerRef} className="relative h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden bg-black select-none">
             {/* Background Layer */}
             {/* Using object-top to ensure the entire head and glowing visor have breathing room */}
             <div className="absolute inset-0 w-full z-0 h-full overflow-hidden bg-black">
@@ -138,34 +138,40 @@ export default function Hero() {
             {/* Main Content Layer */}
             <div ref={contentRef} className="relative z-10 flex flex-col items-center justify-center px-4 w-full max-w-7xl mx-auto pt-24">
                 <h1 className="font-sans text-[2.5rem] xs:text-[3.5rem] sm:text-5xl md:text-[5.5rem] lg:text-[6.5rem] font-medium text-white tracking-tighter leading-[1.05] text-center">
-                    <div className="hero-text-reveal">Imagine a space</div>
-                    <div className="hero-text-reveal">between <span className="text-[#D4FF00] italic pr-1 md:pr-4">vision</span> & impact.</div>
+                    <div className="hero-text-reveal opacity-0">Imagine a space</div>
+                    <div className="hero-text-reveal opacity-0">between <span className="text-[#D4FF00] italic pr-1 md:pr-4">vision</span> & impact.</div>
                 </h1>
 
-                <div className="hero-text-reveal mt-8 sm:mt-12 md:mt-16 px-6 py-2 hidden sm:block">
+                <div className="hero-text-reveal opacity-0 mt-8 sm:mt-12 md:mt-16 px-6 py-2 hidden sm:block">
                     <p className="font-sans font-medium text-white/80 text-sm sm:text-base tracking-wide">
                         Crafting modern digital experiences with precision.
                     </p>
                 </div>
                 {/* Mobile version */}
-                <p className="hero-text-reveal sm:hidden mt-8 font-sans font-medium text-white/80 text-sm tracking-wide text-center">
+                <p className="hero-text-reveal opacity-0 sm:hidden mt-8 font-sans font-medium text-white/80 text-sm tracking-wide text-center">
                     Crafting modern digital experiences with precision.
                 </p>
             </div>
 
             {/* Bottom Left Corner: Clock Widget */}
-            <div ref={clockRef} className="absolute bottom-6 md:bottom-10 left-6 md:left-12 z-20 font-mono text-[10px] md:text-xs text-white/50 tracking-widest flex items-center gap-3">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D4FF00] shadow-[0_0_8px_#D4FF00]"></div>
+            <div ref={clockRef} className="absolute bottom-6 md:bottom-10 left-6 md:left-12 z-20 font-mono text-[10px] md:text-xs text-white/50 tracking-widest flex items-center gap-3 opacity-0">
+
                 {time ? `${time} LOCAL` : "LOADING..."}
             </div>
 
+            {/* Bottom Right Corner: EST Text */}
+            <div className="est-text absolute bottom-6 md:bottom-10 right-6 md:right-12 z-20 font-mono text-[10px] md:text-xs text-white/50 tracking-widest opacity-0">
+                EST. IN 2026
+            </div>
+
             {/* Bottom Center: Scroll indicator */}
-            <div ref={scrollRef} className="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer hover:text-[#D4FF00] transition-colors group" onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}>
-                <div className="w-[1px] h-8 md:h-12 bg-gradient-to-b from-transparent via-white/50 to-white/10 group-hover:via-[#D4FF00] transition-all mb-4 overflow-hidden relative">
-                    <div className="absolute top-0 left-0 w-full h-[50%] bg-white group-hover:bg-[#D4FF00] animate-[shimmer_1.5s_infinite]" />
-                </div>
-                <span className="font-sans text-[9px] md:text-[10px] uppercase tracking-[0.3em] text-white/50 group-hover:text-[#D4FF00]">
-                    Scroll to explore &darr;
+            <div
+                ref={scrollRef}
+                className="absolute bottom-16 sm:bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer group opacity-0"
+                onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}
+            >
+                <span className="font-sans text-[13px] sm:text-[15px] font-medium text-white group-hover:text-[#D4FF00] transition-colors duration-300 flex items-center gap-2 tracking-wide">
+                    Scroll to explore <span className="text-base sm:text-lg font-light leading-none group-hover:translate-y-1 transition-transform duration-300">&darr;</span>
                 </span>
             </div>
         </section>
