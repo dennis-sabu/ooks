@@ -38,8 +38,8 @@ export default function Hero() {
 
         // Subtle scale-down and brightness fade for the background image on page load
         tl.fromTo(bgRef.current,
-            { scale: 1.15, filter: "brightness(0)", opacity: 0 },
-            { scale: 1, filter: "brightness(1)", opacity: 1, duration: 2.5, ease: "power3.out" }
+            { scale: 1.1, filter: "brightness(0.3)", opacity: 0 },
+            { scale: 1, filter: "brightness(1)", opacity: 1, duration: 1.5, ease: "power2.out" }
         )
             // Text reveal (slide up 20px, fade in, triggered 0.3s after image appearance starts)
             .fromTo(".hero-text-reveal",
@@ -70,7 +70,7 @@ export default function Hero() {
                     trigger: containerRef.current,
                     start: "top top",
                     end: "bottom top",
-                    scrub: true
+                    scrub: 1
                 }
             });
 
@@ -83,7 +83,7 @@ export default function Hero() {
                     trigger: containerRef.current,
                     start: "top top",
                     end: "50% top",
-                    scrub: true
+                    scrub: 1
                 }
             });
 
@@ -95,14 +95,14 @@ export default function Hero() {
                     trigger: containerRef.current,
                     start: "top top",
                     end: "20% top",
-                    scrub: true
+                    scrub: 1
                 }
             });
         }
     }, { scope: containerRef });
 
     return (
-        <section ref={containerRef} className="relative h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden bg-black select-none">
+        <section ref={containerRef} className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-black select-none">
             {/* Background Layer */}
             {/* Using object-top to ensure the entire head and glowing visor have breathing room */}
             <div className="absolute inset-0 w-full z-0 h-full overflow-hidden bg-black">
@@ -112,8 +112,10 @@ export default function Hero() {
                         alt="Hero Background"
                         fill
                         priority
+                        loading="eager"
+                        fetchPriority="high"
                         className="object-cover object-top opacity-90"
-                        quality={100}
+                        quality={80}
                     />
                 </div>
                 {/* Subtle Vignette Overlay */}

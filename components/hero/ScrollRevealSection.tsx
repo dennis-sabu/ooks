@@ -25,7 +25,7 @@ export default function ScrollRevealSection() {
     const textRef = useRef<HTMLHeadingElement>(null);
     const { scrollYProgress } = useScroll({
         target: textRef,
-        offset: ["start 0.8", "end 0.4"]
+        offset: ["start 0.8", "end 0.5"]
     });
 
     const calculateRange = (index: number, total: number) => {
