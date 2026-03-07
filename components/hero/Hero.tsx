@@ -114,8 +114,11 @@ export default function Hero() {
                         priority
                         loading="eager"
                         fetchPriority="high"
-                        className="object-cover object-top opacity-90"
+                        className="object-cover object-top opacity-90 pointer-events-none"
                         quality={80}
+                        draggable={false}
+                        onDragStart={(e) => e.preventDefault()}
+                        onContextMenu={(e) => e.preventDefault()}
                     />
                 </div>
                 {/* Subtle Vignette Overlay */}
