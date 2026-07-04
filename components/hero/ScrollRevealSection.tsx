@@ -61,7 +61,7 @@ export default function ScrollRevealSection() {
     return (
         <section
             ref={containerRef}
-            className="relative min-h-[120vh] w-full flex flex-col items-center justify-center bg-black pt-48 md:pt-64 pb-32 overflow-hidden"
+            className="relative min-h-[80vh] md:min-h-[120vh] w-full flex flex-col items-center justify-center bg-black pt-20 md:pt-64 pb-16 md:pb-32 overflow-hidden"
         >
             {/* Subtle dot-grid background */}
             <div
@@ -115,7 +115,7 @@ export default function ScrollRevealSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                    className="mt-16 md:mt-24"
+                    className="mt-8 md:mt-24"
                 >
                     <a href="/contact" className="group relative px-6 py-3 sm:px-8 sm:py-4 bg-transparent border border-white/20 rounded-full overflow-hidden hover:border-accent1 transition-colors duration-300 inline-block">
                         <span className="relative z-10 font-mono text-sm sm:text-base font-bold group-hover:text-black transition-colors duration-300 flex items-center gap-2 sm:gap-4 text-white">

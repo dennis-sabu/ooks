@@ -20,6 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://dennissabu.pages.dev"),
   title: "Dennis Sabu",
@@ -118,6 +119,7 @@ export const metadata: Metadata = {
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import ConsoleGreeting from "@/components/common/ConsoleGreeting";
 import PersonSchema from "@/components/seo/PersonSchema";
+import DisableInspect from "@/components/common/DisableInspect";
 
 export default function RootLayout({
   children,
@@ -137,6 +139,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans bg-black text-white antialiased selection:bg-accent1 selection:text-black">
         <ConsoleGreeting />
+        <DisableInspect />
         <SmoothScroll>
           {children}
         </SmoothScroll>
