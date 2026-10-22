@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ShaderBackground } from "@/components/ui/test";
+import PillNav from "@/components/ui/PillNav";
 
 const GFONT =
   "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Inter:wght@300;400;500;700&display=swap";
@@ -63,9 +64,9 @@ export default function Hero() {
     );
 
     // 3. Stagger nav items
-    tl.fromTo([".ds-nav a", ".ds-nav div", ".ds-nav-mob a"],
+    tl.fromTo([".ds-nav", ".ds-nav-mob"],
       { y: -15, opacity: 0 },
-      { y: 0, opacity: 1, stagger: 0.08, duration: 0.8, ease: "power3.out" },
+      { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
       "-=1.2"
     );
 
@@ -89,8 +90,8 @@ export default function Hero() {
       "-=0.8"
     );
 
-    // 6. Fade in marquee rows
-    tl.fromTo([".ds-marq", ".ds-marq-rev"],
+    // 6. Fade in marquee
+    tl.fromTo(".ds-marq",
       { opacity: 0 },
       { opacity: 1, duration: 1.2 },
       "-=0.5"
@@ -229,18 +230,9 @@ export default function Hero() {
           from { transform: translateX(0); }
           to   { transform: translateX(-50%); }
         }
-        @keyframes ds-tick-rev {
-          from { transform: translateX(-50%); }
-          to   { transform: translateX(0); }
-        }
         .ds-marq {
           display: flex; width: max-content;
-          animation: ds-tick 25s linear infinite;
-          will-change: transform;
-        }
-        .ds-marq-rev {
-          display: flex; width: max-content;
-          animation: ds-tick-rev 22s linear infinite;
+          animation: ds-tick 26s linear infinite;
           will-change: transform;
         }
         /* â•â• MOBILE â•â• */
@@ -421,24 +413,24 @@ export default function Hero() {
               DENNIS
             </Link>
 
-            <div style={{ display: "flex", alignItems: "center", gap: "3px", background: "rgba(20,20,20,0.94)", backdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "999px", padding: "5px" }}>
-              {[
-                { label: "About",        active: false, href: "/about" },
-                { label: "Projects",     active: false, href: "/works" },
-                { label: "Stack",        active: false, href: "/#about" },
-                { label: "Terminal",     active: false, href: "/#terminal" },
-                { label: "Contact",      active: false, href: "/contact" },
-              ].map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="ds-pill"
-                  style={{ background: item.active ? "#fff" : "transparent", color: item.active ? "#000" : "rgba(255,255,255,0.68)", fontWeight: item.active ? 600 : 400 }}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
+            <PillNav
+              items={[
+                { label: "About", href: "/about" },
+                { label: "Projects", href: "/works" },
+                { label: "Stack", href: "/#about" },
+                { label: "Terminal", href: "/#terminal" },
+                { label: "Contact", href: "/contact" },
+              ]}
+              linkComponent={Link}
+              theme="dark"
+              itemStyle="pill"
+              hoverEffect="fill"
+              indicator="dot"
+              surface="glass"
+              size="md"
+              highlightColor="#CCFF00"
+              highlightTextColor="#000000"
+            />
 
             {/* Invisible spacer â€” mirrors logo width to keep pill nav centered */}
             <div style={{ width: "80px", visibility: "hidden", flexShrink: 0 }} />
@@ -568,105 +560,37 @@ export default function Hero() {
             }}
           />
 
-          {/* Marquee tracks with smooth fog-like horizontal edge fade (NO SHARP SIDES) */}
+          {/* Marquee track with smooth fog-like horizontal edge fade (NO SHARP SIDES) */}
           <div
             style={{
               width: "100%",
               overflow: "hidden",
               position: "relative",
-              display: "flex",
-              flexDirection: "column",
-              gap: "8px",
               maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 2%, rgba(0,0,0,0.8) 6%, black 12%, black 88%, rgba(0,0,0,0.8) 94%, rgba(0,0,0,0.25) 98%, transparent 100%)",
               WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 2%, rgba(0,0,0,0.8) 6%, black 12%, black 88%, rgba(0,0,0,0.8) 94%, rgba(0,0,0,0.25) 98%, transparent 100%)",
             }}
           >
-            {/* ROW 1: Forward Loop */}
             <div className="ds-marq">
               {[0, 1].map((c) => (
                 <div key={c} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
-                  {[
-                    { text: "ROBOTICS", color: "#CCFF00" },
-                    { text: "FULL-STACK WEB DEV", color: "#FFFFFF" },
-                    { text: "COMPUTER VISION", color: "rgba(255,255,255,0.45)" },
-                    { text: "HARDWARE & IOT", color: "#CCFF00" },
-                    { text: "NEXT.JS & REACT", color: "#FFFFFF" },
-                    { text: "AUTONOMOUS SYSTEMS", color: "rgba(255,255,255,0.45)" },
-                  ].map((item, idx) => (
-                    <span key={idx} style={{ display: "flex", alignItems: "center" }}>
-                      <span
-                        className="ds-marq-text"
-                        style={{
-                          fontFamily: "var(--font-syne), 'Syne', sans-serif",
-                          fontWeight: 800,
-                          fontStyle: "normal",
-                          color: item.color,
-                          fontSize: "clamp(18px, 2.2vw, 32px)",
-                          letterSpacing: "0.03em",
-                          lineHeight: 1,
-                          textTransform: "uppercase",
-                        }}
-                      >
-                        {item.text}
-                      </span>
-                      <span
-                        className="ds-marq-star"
-                        style={{
-                          color: "#CCFF00",
-                          fontSize: "clamp(11px, 1.3vw, 18px)",
-                          margin: "0 clamp(14px, 1.8vw, 28px)",
-                          lineHeight: 1,
-                          opacity: 0.85,
-                        }}
-                      >
-                        ✦
-                      </span>
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
-
-            {/* ROW 2: Reverse Loop */}
-            <div className="ds-marq-rev">
-              {[0, 1].map((c) => (
-                <div key={c} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
-                  {[
-                    { text: "WEB DEVELOPMENT", color: "#FFFFFF" },
-                    { text: "AI & NEURAL NETS", color: "#CCFF00" },
-                    { text: "EMBEDDED ARCHITECTURE", color: "rgba(255,255,255,0.45)" },
-                    { text: "INTERACTIVE 3D & SHADERS", color: "#FFFFFF" },
-                    { text: "ROS2 & SENSORS", color: "#CCFF00" },
-                    { text: "CREATIVE ENGINEERING", color: "rgba(255,255,255,0.45)" },
-                  ].map((item, idx) => (
-                    <span key={idx} style={{ display: "flex", alignItems: "center" }}>
-                      <span
-                        className="ds-marq-text"
-                        style={{
-                          fontFamily: "var(--font-syne), 'Syne', sans-serif",
-                          fontWeight: 800,
-                          fontStyle: "normal",
-                          color: item.color,
-                          fontSize: "clamp(18px, 2.2vw, 32px)",
-                          letterSpacing: "0.03em",
-                          lineHeight: 1,
-                          textTransform: "uppercase",
-                        }}
-                      >
-                        {item.text}
-                      </span>
-                      <span
-                        className="ds-marq-star"
-                        style={{
-                          color: "#CCFF00",
-                          fontSize: "clamp(11px, 1.3vw, 18px)",
-                          margin: "0 clamp(14px, 1.8vw, 28px)",
-                          lineHeight: 1,
-                          opacity: 0.85,
-                        }}
-                      >
-                        ✦
-                      </span>
+                  {["FULL-STACK DEVELOPER", "ROBOTICS & VISION", "NEXT.JS & TYPESCRIPT", "HARDWARE & IOT", "INTERACTIVE WEB"].map((t) => (
+                    <span key={t} style={{ display: "flex", alignItems: "center" }}>
+                      <span className="ds-marq-text" style={{
+                        fontFamily: "var(--font-syne), 'Syne', sans-serif",
+                        fontWeight: 700,
+                        fontStyle: "normal",
+                        color: "#fff",
+                        fontSize: "clamp(22px, 2.8vw, 40px)",
+                        letterSpacing: "0.04em",
+                        lineHeight: 1,
+                        textTransform: "uppercase",
+                      }}>{t}</span>
+                      <span className="ds-marq-star" style={{
+                        color: "#c9f43a",
+                        fontSize: "clamp(14px, 1.6vw, 24px)",
+                        margin: "0 clamp(18px, 2.4vw, 40px)",
+                        lineHeight: 1,
+                      }}>&#10022;</span>
                     </span>
                   ))}
                 </div>
