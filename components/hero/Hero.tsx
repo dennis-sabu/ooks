@@ -346,12 +346,21 @@ export default function Hero() {
           }}
         />
 
-        {/* â”€â”€ Extra top + bottom edge fade to black â”€â”€ */}
+        {/* ── Atmospheric top & bottom fog fade to black ── */}
         <div
           className="ds-bg-layer"
           style={{
             position: "absolute", inset: 0, zIndex: 2, pointerEvents: "none",
-            background: "linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, transparent 18%, transparent 75%, rgba(0,0,0,0.70) 100%)",
+            background: "linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, transparent 15%, transparent 55%, rgba(0,0,0,0.2) 68%, rgba(0,0,0,0.6) 80%, rgba(0,0,0,0.92) 92%, #000 100%)",
+          }}
+        />
+
+        {/* ── Seamless side fog vignette (no sharp sides on shader) ── */}
+        <div
+          className="ds-bg-layer"
+          style={{
+            position: "absolute", inset: 0, zIndex: 2, pointerEvents: "none",
+            background: "linear-gradient(to right, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 8%, transparent 18%, transparent 82%, rgba(0,0,0,0.2) 92%, rgba(0,0,0,0.75) 100%)",
           }}
         />
 
@@ -526,43 +535,66 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* â”€â”€ MARQUEE TICKER â€” Syne italic editorial style, smooth top blend â”€â”€ */}
+        {/* ── MARQUEE TICKER — Fog-blended transition with feathered side masks ── */}
         <div style={{
           zIndex: 10,
           width: "100%",
+          position: "relative",
           overflow: "hidden",
-          /* Smooth gradient fade FROM the section above â€” no hard line */
-          background: "linear-gradient(to bottom, transparent 0%, #050505 28%)",
-          padding: "0 0 16px",
-          marginTop: "-2px",
+          /* Multi-stop smooth fog gradient — seamless organic blend into next section */
+          background: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.2) 18%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.88) 75%, #000000 100%)",
+          padding: "24px 0 20px",
+          marginTop: "-20px",
         }}>
-          {/* Thin spacer so gradient has room */}
-          <div className="ds-marq-spacer" style={{ height: "18px" }} />
-          <div className="ds-marq">
-            {[0, 1].map((c) => (
-              <div key={c} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
-                {["FULL-STACK DEVELOPER", "ROBOTICS & VISION", "NEXT.JS & TYPESCRIPT", "HARDWARE & IOT", "INTERACTIVE WEB"].map((t) => (
-                  <span key={t} style={{ display: "flex", alignItems: "center" }}>
-                    <span className="ds-marq-text" style={{
-                      fontFamily: "var(--font-syne), 'Syne', sans-serif",
-                      fontWeight: 700,
-                      fontStyle: "normal",
-                      color: "#fff",
-                      fontSize: "clamp(22px, 2.8vw, 40px)",
-                      letterSpacing: "0.04em",
-                      lineHeight: 1,
-                      textTransform: "uppercase",
-                    }}>{t}</span>
-                    <span className="ds-marq-star" style={{
-                      color: "#c9f43a",
-                      fontSize: "clamp(14px, 1.6vw, 24px)",
-                      margin: "0 clamp(18px, 2.4vw, 40px)",
-                      lineHeight: 1,
-                    }}>&#10022;</span>
-                  </span>
-                ))}
-              </div>
-            ))}
+          {/* Subtle atmospheric backdrop blur to eliminate hard pixels */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              backdropFilter: "blur(12px)",
+              WebkitBackdropFilter: "blur(12px)",
+              maskImage: "linear-gradient(to bottom, transparent 0%, black 50%)",
+              WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 50%)",
+              pointerEvents: "none",
+            }}
+          />
+
+          {/* Marquee track with smooth fog-like horizontal edge fade (NO SHARP SIDES) */}
+          <div
+            style={{
+              width: "100%",
+              overflow: "hidden",
+              position: "relative",
+              maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 2%, rgba(0,0,0,0.8) 6%, black 12%, black 88%, rgba(0,0,0,0.8) 94%, rgba(0,0,0,0.25) 98%, transparent 100%)",
+              WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 2%, rgba(0,0,0,0.8) 6%, black 12%, black 88%, rgba(0,0,0,0.8) 94%, rgba(0,0,0,0.25) 98%, transparent 100%)",
+            }}
+          >
+            <div className="ds-marq">
+              {[0, 1].map((c) => (
+                <div key={c} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
+                  {["FULL-STACK DEVELOPER", "ROBOTICS & VISION", "NEXT.JS & TYPESCRIPT", "HARDWARE & IOT", "INTERACTIVE WEB"].map((t) => (
+                    <span key={t} style={{ display: "flex", alignItems: "center" }}>
+                      <span className="ds-marq-text" style={{
+                        fontFamily: "var(--font-syne), 'Syne', sans-serif",
+                        fontWeight: 700,
+                        fontStyle: "normal",
+                        color: "#fff",
+                        fontSize: "clamp(22px, 2.8vw, 40px)",
+                        letterSpacing: "0.04em",
+                        lineHeight: 1,
+                        textTransform: "uppercase",
+                      }}>{t}</span>
+                      <span className="ds-marq-star" style={{
+                        color: "#c9f43a",
+                        fontSize: "clamp(14px, 1.6vw, 24px)",
+                        margin: "0 clamp(18px, 2.4vw, 40px)",
+                        lineHeight: 1,
+                      }}>&#10022;</span>
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
