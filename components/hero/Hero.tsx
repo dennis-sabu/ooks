@@ -4,7 +4,7 @@ import { useRef, useEffect } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ShaderBackground } from "@/components/ui/test";
+import GradientASCII from "@/components/ui/GradientASCII";
 
 const GFONT =
   "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Inter:wght@300;400;500;700&display=swap";
@@ -323,7 +323,7 @@ export default function Hero() {
           msUserSelect: "none",
         }}
       >
-        {/* WebGL Shader Background */}
+        {/* React Bits GradientASCII Background */}
         <div
           className="ds-bg-layer"
           style={{
@@ -334,7 +334,21 @@ export default function Hero() {
             pointerEvents: "none",
           }}
         >
-          <ShaderBackground className="w-full h-full" />
+          <GradientASCII
+            colors={['#032213', '#065333', '#0f766e', '#10b981', '#84cc16', '#c9f43a', '#faffd6']}
+            shape="horizon"
+            characters=" =+xX0S8#@"
+            cellSize={16}
+            density={0.78}
+            glow={0.35}
+            gradientOpacity={0.88}
+            glyphOpacity={0.82}
+            flicker={0.2}
+            speed={0.85}
+            grain={0.06}
+            mouseInteraction={true}
+            className="w-full h-full"
+          />
         </div>
 
         {/* â”€â”€ Center-darkening vignette â€” keeps text readable â”€â”€ */}
