@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
+import SignalType from "@/components/ui/SignalType";
 
 export default function Footer() {
     return (
@@ -12,8 +11,13 @@ export default function Footer() {
 
             <div className="container mx-auto px-4 relative z-10 text-center">
                 <h2 className="font-syne text-4xl md:text-9xl font-bold mb-8 md:mb-12 tracking-tighter">
-                    <span className="block text-zinc-800">WHAT&apos;S</span>
-                    <span className="block text-white">NEXT?</span>
+                    <SignalType
+                        text="WHAT'S"
+                        intensity="dim"
+                        delay={0.15}
+                        className="block"
+                    />
+                    <SignalType text="NEXT?" delay={0.05} className="block" />
                 </h2>
 
                 <p className="font-inter text-zinc-400 text-lg md:text-xl max-w-xl mx-auto mb-16">

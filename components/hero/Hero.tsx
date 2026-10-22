@@ -235,6 +235,39 @@ export default function Hero() {
           animation: ds-tick 26s linear infinite;
           will-change: transform;
         }
+        /* ══ FIXED NAVIGATION FOR LAPTOP & BIG SCREENS ══ */
+        @media (min-width: 768px) {
+          .ds-nav {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            z-index: 45 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            padding: 20px 44px !important;
+            box-sizing: border-box !important;
+            pointer-events: none !important;
+          }
+          .ds-nav a,
+          .ds-nav .pill-nav,
+          .ds-nav button {
+            pointer-events: auto !important;
+          }
+          .ds-nav-spacer {
+            display: block !important;
+            height: 84px !important;
+            flex-shrink: 0 !important;
+          }
+        }
+        @media (max-width: 767px) {
+          .ds-nav-spacer {
+            display: none !important;
+          }
+        }
+
         /* â•â• MOBILE â•â• */
         @media (max-width: 767px) {
           /* Hide desktop nav, show mobile nav */
@@ -435,6 +468,9 @@ export default function Hero() {
             {/* Invisible spacer â€” mirrors logo width to keep pill nav centered */}
             <div style={{ width: "80px", visibility: "hidden", flexShrink: 0 }} />
           </nav>
+
+          {/* Spacer to preserve hero layout when ds-nav is fixed on desktop/laptop */}
+          <div className="ds-nav-spacer" style={{ height: "84px", display: "none" }} />
 
           {/* â”€â”€ MOBILE NAV â”€â”€ */}
           <nav
