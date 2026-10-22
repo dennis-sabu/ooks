@@ -5,7 +5,6 @@ import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ShaderBackground } from "@/components/ui/test";
-import PillNav from "@/components/ui/PillNav";
 
 const GFONT =
   "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Inter:wght@300;400;500;700&display=swap";
@@ -64,7 +63,7 @@ export default function Hero() {
     );
 
     // 3. Stagger nav items
-    tl.fromTo([".ds-nav", ".ds-nav-mob"],
+    tl.fromTo([".ds-nav-mob"],
       { y: -15, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
       "-=1.2"
@@ -431,46 +430,7 @@ export default function Hero() {
         <div style={{ position: "relative", zIndex: 10, display: "flex", flexDirection: "column", flex: 1 }}>
 
           {/* â”€â”€ TOP NAV â”€â”€ */}
-          <nav className="ds-nav" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "20px 44px" }}>
-            <Link
-              href="/"
-              style={{
-                fontFamily: '"Big Shoulders Display","Arial Narrow",sans-serif',
-                fontWeight: 900,
-                fontSize: "clamp(18px,1.8vw,24px)",
-                letterSpacing: "0.08em",
-                color: "#fff",
-                textDecoration: "none",
-              }}
-            >
-              DENNIS
-            </Link>
-
-            <PillNav
-              items={[
-                { label: "About", href: "/about" },
-                { label: "Projects", href: "/works" },
-                { label: "Stack", href: "/#about" },
-                { label: "Terminal", href: "/#terminal" },
-                { label: "Contact", href: "/contact" },
-              ]}
-              linkComponent={Link}
-              theme="dark"
-              itemStyle="pill"
-              hoverEffect="fill"
-              indicator="dot"
-              surface="glass"
-              size="md"
-              highlightColor="#CCFF00"
-              highlightTextColor="#000000"
-            />
-
-            {/* Invisible spacer â€” mirrors logo width to keep pill nav centered */}
-            <div style={{ width: "80px", visibility: "hidden", flexShrink: 0 }} />
-          </nav>
-
-          {/* Spacer to preserve hero layout when ds-nav is fixed on desktop/laptop */}
-          <div className="ds-nav-spacer" style={{ height: "84px", display: "none" }} />
+          <div className="ds-nav-spacer hidden md:block" style={{ height: "84px", flexShrink: 0 }} />
 
           {/* â”€â”€ MOBILE NAV â”€â”€ */}
           <nav
