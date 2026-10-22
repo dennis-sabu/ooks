@@ -4,7 +4,7 @@ import { useRef, useEffect } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import GradientASCII from "@/components/ui/GradientASCII";
+import { ShaderBackground } from "@/components/ui/test";
 
 const GFONT =
   "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Inter:wght@300;400;500;700&display=swap";
@@ -89,8 +89,8 @@ export default function Hero() {
       "-=0.8"
     );
 
-    // 6. Fade in marquee
-    tl.fromTo(".ds-marq",
+    // 6. Fade in marquee rows
+    tl.fromTo([".ds-marq", ".ds-marq-rev"],
       { opacity: 0 },
       { opacity: 1, duration: 1.2 },
       "-=0.5"
@@ -229,9 +229,18 @@ export default function Hero() {
           from { transform: translateX(0); }
           to   { transform: translateX(-50%); }
         }
+        @keyframes ds-tick-rev {
+          from { transform: translateX(-50%); }
+          to   { transform: translateX(0); }
+        }
         .ds-marq {
           display: flex; width: max-content;
-          animation: ds-tick 26s linear infinite;
+          animation: ds-tick 25s linear infinite;
+          will-change: transform;
+        }
+        .ds-marq-rev {
+          display: flex; width: max-content;
+          animation: ds-tick-rev 22s linear infinite;
           will-change: transform;
         }
         /* â•â• MOBILE â•â• */
@@ -323,7 +332,7 @@ export default function Hero() {
           msUserSelect: "none",
         }}
       >
-        {/* React Bits GradientASCII Background */}
+        {/* WebGL Shader Background */}
         <div
           className="ds-bg-layer"
           style={{
@@ -334,21 +343,7 @@ export default function Hero() {
             pointerEvents: "none",
           }}
         >
-          <GradientASCII
-            colors={['#032213', '#065333', '#0f766e', '#10b981', '#84cc16', '#c9f43a', '#faffd6']}
-            shape="horizon"
-            characters=" =+xX0S8#@"
-            cellSize={16}
-            density={0.78}
-            glow={0.35}
-            gradientOpacity={0.88}
-            glyphOpacity={0.82}
-            flicker={0.2}
-            speed={0.85}
-            grain={0.06}
-            mouseInteraction={true}
-            className="w-full h-full"
-          />
+          <ShaderBackground className="w-full h-full" />
         </div>
 
         {/* â”€â”€ Center-darkening vignette â€” keeps text readable â”€â”€ */}
@@ -573,37 +568,105 @@ export default function Hero() {
             }}
           />
 
-          {/* Marquee track with smooth fog-like horizontal edge fade (NO SHARP SIDES) */}
+          {/* Marquee tracks with smooth fog-like horizontal edge fade (NO SHARP SIDES) */}
           <div
             style={{
               width: "100%",
               overflow: "hidden",
               position: "relative",
+              display: "flex",
+              flexDirection: "column",
+              gap: "8px",
               maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 2%, rgba(0,0,0,0.8) 6%, black 12%, black 88%, rgba(0,0,0,0.8) 94%, rgba(0,0,0,0.25) 98%, transparent 100%)",
               WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 2%, rgba(0,0,0,0.8) 6%, black 12%, black 88%, rgba(0,0,0,0.8) 94%, rgba(0,0,0,0.25) 98%, transparent 100%)",
             }}
           >
+            {/* ROW 1: Forward Loop */}
             <div className="ds-marq">
               {[0, 1].map((c) => (
                 <div key={c} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
-                  {["FULL-STACK DEVELOPER", "ROBOTICS & VISION", "NEXT.JS & TYPESCRIPT", "HARDWARE & IOT", "INTERACTIVE WEB"].map((t) => (
-                    <span key={t} style={{ display: "flex", alignItems: "center" }}>
-                      <span className="ds-marq-text" style={{
-                        fontFamily: "var(--font-syne), 'Syne', sans-serif",
-                        fontWeight: 700,
-                        fontStyle: "normal",
-                        color: "#fff",
-                        fontSize: "clamp(22px, 2.8vw, 40px)",
-                        letterSpacing: "0.04em",
-                        lineHeight: 1,
-                        textTransform: "uppercase",
-                      }}>{t}</span>
-                      <span className="ds-marq-star" style={{
-                        color: "#c9f43a",
-                        fontSize: "clamp(14px, 1.6vw, 24px)",
-                        margin: "0 clamp(18px, 2.4vw, 40px)",
-                        lineHeight: 1,
-                      }}>&#10022;</span>
+                  {[
+                    { text: "ROBOTICS", color: "#CCFF00" },
+                    { text: "FULL-STACK WEB DEV", color: "#FFFFFF" },
+                    { text: "COMPUTER VISION", color: "rgba(255,255,255,0.45)" },
+                    { text: "HARDWARE & IOT", color: "#CCFF00" },
+                    { text: "NEXT.JS & REACT", color: "#FFFFFF" },
+                    { text: "AUTONOMOUS SYSTEMS", color: "rgba(255,255,255,0.45)" },
+                  ].map((item, idx) => (
+                    <span key={idx} style={{ display: "flex", alignItems: "center" }}>
+                      <span
+                        className="ds-marq-text"
+                        style={{
+                          fontFamily: "var(--font-syne), 'Syne', sans-serif",
+                          fontWeight: 800,
+                          fontStyle: "normal",
+                          color: item.color,
+                          fontSize: "clamp(18px, 2.2vw, 32px)",
+                          letterSpacing: "0.03em",
+                          lineHeight: 1,
+                          textTransform: "uppercase",
+                        }}
+                      >
+                        {item.text}
+                      </span>
+                      <span
+                        className="ds-marq-star"
+                        style={{
+                          color: "#CCFF00",
+                          fontSize: "clamp(11px, 1.3vw, 18px)",
+                          margin: "0 clamp(14px, 1.8vw, 28px)",
+                          lineHeight: 1,
+                          opacity: 0.85,
+                        }}
+                      >
+                        ✦
+                      </span>
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+
+            {/* ROW 2: Reverse Loop */}
+            <div className="ds-marq-rev">
+              {[0, 1].map((c) => (
+                <div key={c} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
+                  {[
+                    { text: "WEB DEVELOPMENT", color: "#FFFFFF" },
+                    { text: "AI & NEURAL NETS", color: "#CCFF00" },
+                    { text: "EMBEDDED ARCHITECTURE", color: "rgba(255,255,255,0.45)" },
+                    { text: "INTERACTIVE 3D & SHADERS", color: "#FFFFFF" },
+                    { text: "ROS2 & SENSORS", color: "#CCFF00" },
+                    { text: "CREATIVE ENGINEERING", color: "rgba(255,255,255,0.45)" },
+                  ].map((item, idx) => (
+                    <span key={idx} style={{ display: "flex", alignItems: "center" }}>
+                      <span
+                        className="ds-marq-text"
+                        style={{
+                          fontFamily: "var(--font-syne), 'Syne', sans-serif",
+                          fontWeight: 800,
+                          fontStyle: "normal",
+                          color: item.color,
+                          fontSize: "clamp(18px, 2.2vw, 32px)",
+                          letterSpacing: "0.03em",
+                          lineHeight: 1,
+                          textTransform: "uppercase",
+                        }}
+                      >
+                        {item.text}
+                      </span>
+                      <span
+                        className="ds-marq-star"
+                        style={{
+                          color: "#CCFF00",
+                          fontSize: "clamp(11px, 1.3vw, 18px)",
+                          margin: "0 clamp(14px, 1.8vw, 28px)",
+                          lineHeight: 1,
+                          opacity: 0.85,
+                        }}
+                      >
+                        ✦
+                      </span>
                     </span>
                   ))}
                 </div>
