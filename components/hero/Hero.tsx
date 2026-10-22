@@ -4,6 +4,7 @@ import { useRef, useEffect } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { ShaderBackground } from "@/components/ui/test";
 
 const GFONT =
   "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Inter:wght@300;400;500;700&display=swap";
@@ -322,17 +323,19 @@ export default function Hero() {
           msUserSelect: "none",
         }}
       >
-        {/* â”€â”€ Background image â”€â”€ */}
+        {/* WebGL Shader Background */}
         <div
           className="ds-bg-layer"
           style={{
-            position: "absolute", inset: 0, zIndex: 0,
-            backgroundImage: "url('/hero/hero-bg.png')",
-            backgroundSize: "cover",
-            backgroundPosition: "center center",
-            backgroundRepeat: "no-repeat",
+            position: "absolute",
+            inset: 0,
+            zIndex: 0,
+            overflow: "hidden",
+            pointerEvents: "none",
           }}
-        />
+        >
+          <ShaderBackground className="w-full h-full" />
+        </div>
 
         {/* â”€â”€ Center-darkening vignette â€” keeps text readable â”€â”€ */}
         <div
