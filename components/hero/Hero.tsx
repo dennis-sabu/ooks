@@ -5,14 +5,6 @@ import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
-const AVATARS = [
-  "https://i.pravatar.cc/44?img=11",
-  "https://i.pravatar.cc/44?img=32",
-  "https://i.pravatar.cc/44?img=47",
-  "https://i.pravatar.cc/44?img=15",
-  "https://i.pravatar.cc/44?img=60",
-];
-
 const GFONT =
   "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Inter:wght@300;400;500;700&display=swap";
 
@@ -106,13 +98,13 @@ export default function Hero() {
 
   return (
     <>
-      {/* Font loaded as <link> — most reliable in Next.js */}
+      {/* Font loaded as <link> â€” most reliable in Next.js */}
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <link href={GFONT} rel="stylesheet" />
 
       <style>{`
-        /* ── Giant name: JS-scaled to fill full width ── */
+        /* â”€â”€ Giant name: JS-scaled to fill full width â”€â”€ */
         .ds-name {
           font-family: "Big Shoulders Display", "Arial Narrow", Arial, sans-serif !important;
           font-weight: 900 !important;
@@ -167,6 +159,57 @@ export default function Hero() {
           transition: background 0.18s, color 0.18s;
         }
         .ds-pill:hover { background: rgba(255,255,255,0.09) !important; }
+        .ds-ql {
+          font-family: "Inter", sans-serif;
+          font-size: 12.5px;
+          font-weight: 500;
+          padding: 6px 14px;
+          border-radius: 999px;
+          text-decoration: none;
+          color: rgba(255, 255, 255, 0.82) !important;
+          background: transparent;
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          transition: background 0.18s ease, color 0.18s ease;
+        }
+        .ds-ql:hover {
+          background: rgba(255, 255, 255, 0.12) !important;
+          color: #ffffff !important;
+        }
+        .ds-ql:active {
+          background: rgba(255, 255, 255, 0.22) !important;
+          color: #ffffff !important;
+        }
+        .ds-ql:visited {
+          color: rgba(255, 255, 255, 0.82) !important;
+        }
+        .ds-ql-email {
+          font-family: "Inter", sans-serif;
+          font-size: 12.5px;
+          font-weight: 700;
+          padding: 6px 15px;
+          border-radius: 999px;
+          text-decoration: none;
+          color: #000000 !important;
+          background: #c9f43a !important;
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          transition: background 0.18s ease, transform 0.15s ease;
+        }
+        .ds-ql-email:hover {
+          background: #d9ff50 !important;
+          color: #000000 !important;
+          transform: scale(1.03);
+        }
+        .ds-ql-email:active {
+          background: #bceb28 !important;
+          color: #000000 !important;
+        }
+        .ds-ql-email:visited {
+          color: #000000 !important;
+        }
         .ds-card {
           background: rgba(10,10,10,0.97);
           border: 1px solid rgba(255,255,255,0.07);
@@ -190,7 +233,7 @@ export default function Hero() {
           animation: ds-tick 26s linear infinite;
           will-change: transform;
         }
-        /* ══ MOBILE ══ */
+        /* â•â• MOBILE â•â• */
         @media (max-width: 767px) {
           /* Hide desktop nav, show mobile nav */
           .ds-nav { display: none !important; }
@@ -215,7 +258,7 @@ export default function Hero() {
             max-width: 100% !important;
             object-fit: cover !important;
             object-position: center top !important;
-            /* Remove the bottom fade mask on mobile — full cover */
+            /* Remove the bottom fade mask on mobile â€” full cover */
             mask-image: none !important;
             -webkit-mask-image: none !important;
           }
@@ -279,7 +322,7 @@ export default function Hero() {
           msUserSelect: "none",
         }}
       >
-        {/* ── Background image ── */}
+        {/* â”€â”€ Background image â”€â”€ */}
         <div
           className="ds-bg-layer"
           style={{
@@ -291,7 +334,7 @@ export default function Hero() {
           }}
         />
 
-        {/* ── Center-darkening vignette — keeps text readable ── */}
+        {/* â”€â”€ Center-darkening vignette â€” keeps text readable â”€â”€ */}
         <div
           className="ds-bg-layer"
           style={{
@@ -300,7 +343,7 @@ export default function Hero() {
           }}
         />
 
-        {/* ── Extra top + bottom edge fade to black ── */}
+        {/* â”€â”€ Extra top + bottom edge fade to black â”€â”€ */}
         <div
           className="ds-bg-layer"
           style={{
@@ -309,7 +352,7 @@ export default function Hero() {
           }}
         />
 
-        {/* ── Portrait ── */}
+        {/* â”€â”€ Portrait â”€â”€ */}
         <div
           className="ds-portrait-wrap"
           style={{
@@ -338,10 +381,10 @@ export default function Hero() {
           />
         </div>
 
-        {/* ── All content sits above the background layers ── */}
+        {/* â”€â”€ All content sits above the background layers â”€â”€ */}
         <div style={{ position: "relative", zIndex: 10, display: "flex", flexDirection: "column", flex: 1 }}>
 
-          {/* ── TOP NAV ── */}
+          {/* â”€â”€ TOP NAV â”€â”€ */}
           <nav className="ds-nav" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "20px 44px" }}>
             <Link
               href="/"
@@ -359,10 +402,10 @@ export default function Hero() {
 
             <div style={{ display: "flex", alignItems: "center", gap: "3px", background: "rgba(20,20,20,0.94)", backdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "999px", padding: "5px" }}>
               {[
-                { label: "About",        active: true,  href: "/about" },
+                { label: "About",        active: false, href: "/about" },
                 { label: "Projects",     active: false, href: "/works" },
-                { label: "Services",     active: false, href: "/#services" },
-                { label: "Testimonials", active: false, href: "/#testimonials" },
+                { label: "Stack",        active: false, href: "/#about" },
+                { label: "Terminal",     active: false, href: "/#terminal" },
                 { label: "Contact",      active: false, href: "/contact" },
               ].map((item) => (
                 <Link
@@ -376,11 +419,11 @@ export default function Hero() {
               ))}
             </div>
 
-            {/* Invisible spacer — mirrors logo width to keep pill nav centered */}
+            {/* Invisible spacer â€” mirrors logo width to keep pill nav centered */}
             <div style={{ width: "80px", visibility: "hidden", flexShrink: 0 }} />
           </nav>
 
-          {/* ── MOBILE NAV ── */}
+          {/* â”€â”€ MOBILE NAV â”€â”€ */}
           <nav
             className="ds-nav-mob"
             style={{ display: "none" }}
@@ -400,7 +443,7 @@ export default function Hero() {
             </Link>
           </nav>
 
-          {/* ── "Hi, I am" + GIANT NAME ── */}
+          {/* â”€â”€ "Hi, I am" + GIANT NAME â”€â”€ */}
           <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "flex-start", paddingTop: "5px" }}>
             <span className="ds-hi">Hi, I am</span>
             {/* wrapRef measures available width; JS scales the name to fill it exactly */}
@@ -413,22 +456,22 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* ── BOTTOM ROW ── */}
+          {/* â”€â”€ BOTTOM ROW â”€â”€ */}
           <div className="ds-bottom" style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", padding: "0 44px 34px", gap: "20px", flexWrap: "wrap" }}>
             {/* LEFT */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "13px", maxWidth: "370px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "7px" }}>
-                <span style={{ color: "#c9f43a", fontSize: "13px" }}>&#9733;</span>
-                <span style={{ fontFamily: '"Inter",sans-serif', color: "#fff", fontSize: "13px", fontWeight: 500, letterSpacing: "0.02em" }}>
-                  Trusted by 200+ clients
+            <div style={{ display: "flex", flexDirection: "column", gap: "13px", maxWidth: "390px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#c9f43a", boxShadow: "0 0 8px #c9f43a", display: "inline-block" }} />
+                <span style={{ fontFamily: '"Inter",sans-serif', color: "rgba(255,255,255,0.75)", fontSize: "13px", fontWeight: 500, letterSpacing: "0.01em" }}>
+                  Developer &amp; Tinkerer
                 </span>
               </div>
-              <p className="ds-copy-headline" style={{ fontFamily: '"Inter",sans-serif', color: "#fff", fontWeight: 700, fontSize: "clamp(18px,1.9vw,26px)", lineHeight: 1.22, margin: 0 }}>
-                Websites that turn<br />visitors into clients
+              <p className="ds-copy-headline" style={{ fontFamily: '"Inter",sans-serif', color: "#fff", fontWeight: 700, fontSize: "clamp(18px,1.9vw,26px)", lineHeight: 1.24, margin: 0 }}>
+                Building web apps, robots,<br />and things for the screen.
               </p>
               <div className="ds-cta-row" style={{ display: "flex", alignItems: "center", gap: "20px", flexWrap: "wrap" }}>
                 <Link href="/contact" className="ds-cta">
-                  Start a Project
+                  Get in Touch
                   <span className="ds-arr">
                     <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
                       <path d="M2.5 11.5L11.5 2.5M11.5 2.5H5M11.5 2.5V9" stroke="#fff" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"/>
@@ -436,46 +479,56 @@ export default function Hero() {
                   </span>
                 </Link>
                 <Link href="/works" style={{ fontFamily: '"Inter",sans-serif', color: "#fff", fontSize: "14px", fontWeight: 500, textDecoration: "none", letterSpacing: "0.01em" }}>
-                  View My Work &#8600;
+                  Explore Works &#8600;
                 </Link>
               </div>
             </div>
 
-            {/* RIGHT: Social proof card */}
-            <div className="ds-card ds-card-wrap" style={{ padding: "16px 18px", display: "flex", flexDirection: "column", gap: "11px", minWidth: "230px", maxWidth: "285px" }}>
-              <div style={{ display: "flex", alignItems: "center" }}>
-                {AVATARS.map((src, i) => (
-                  <div key={i} style={{ width: "34px", height: "34px", borderRadius: "50%", overflow: "hidden", border: "2px solid #060606", marginLeft: i === 0 ? 0 : "-9px", flexShrink: 0 }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt={"client " + i} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                  </div>
-                ))}
-                <div style={{ width: "34px", height: "34px", borderRadius: "50%", background: "#c9f43a", border: "2px solid #060606", marginLeft: "-9px", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
-                    <path d="M2.5 11.5L11.5 2.5M11.5 2.5H5M11.5 2.5V9" stroke="#000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </div>
-              </div>
-              <p style={{ fontFamily: '"Inter",sans-serif', color: "rgba(255,255,255,0.87)", fontSize: "12px", lineHeight: 1.55, margin: 0, position: "relative", zIndex: 1 }}>
-                99.8% Of My Clients Are Satisfied &mdash; Be One Of Them Today!
-              </p>
-              <div style={{ display: "flex", gap: "7px", flexWrap: "wrap", position: "relative", zIndex: 1 }}>
-                {["Free Consultation", "24h Response"].map((b) => (
-                  <span key={b} style={{ fontFamily: '"Inter",sans-serif', fontSize: "10.5px", fontWeight: 500, color: "#c9f43a", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(163,230,53,0.32)", borderRadius: "999px", padding: "5px 11px" }}>
-                    {b}
-                  </span>
-                ))}
+            {/* RIGHT: Quick Links */}
+            <div className="ds-card-wrap" style={{ display: "flex", alignItems: "flex-end" }}>
+              <div style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "4px",
+                background: "rgba(20,20,20,0.92)",
+                backdropFilter: "blur(14px)",
+                border: "1px solid rgba(255,255,255,0.08)",
+                borderRadius: "999px",
+                padding: "4px 5px",
+              }}>
+                <a
+                  href="https://github.com/dennis-sabu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ds-ql"
+                >
+                  GitHub &#8599;
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/dennis-sabu-0916a3326/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ds-ql"
+                >
+                  LinkedIn &#8599;
+                </a>
+                <a
+                  href="mailto:dennissabu412@gmail.com"
+                  className="ds-ql-email"
+                >
+                  Email &#8599;
+                </a>
               </div>
             </div>
           </div>
         </div>
 
-        {/* ── MARQUEE TICKER — Syne italic editorial style, smooth top blend ── */}
+        {/* â”€â”€ MARQUEE TICKER â€” Syne italic editorial style, smooth top blend â”€â”€ */}
         <div style={{
           zIndex: 10,
           width: "100%",
           overflow: "hidden",
-          /* Smooth gradient fade FROM the section above — no hard line */
+          /* Smooth gradient fade FROM the section above â€” no hard line */
           background: "linear-gradient(to bottom, transparent 0%, #050505 28%)",
           padding: "0 0 16px",
           marginTop: "-2px",
@@ -485,7 +538,7 @@ export default function Hero() {
           <div className="ds-marq">
             {[0, 1].map((c) => (
               <div key={c} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
-                {["2 YEARS EXPERIENCE", "25+ DELIVERIES", "99% POSITIVE REVIEWS"].map((t) => (
+                {["FULL-STACK DEVELOPER", "ROBOTICS & VISION", "NEXT.JS & TYPESCRIPT", "HARDWARE & IOT", "INTERACTIVE WEB"].map((t) => (
                   <span key={t} style={{ display: "flex", alignItems: "center" }}>
                     <span className="ds-marq-text" style={{
                       fontFamily: "var(--font-syne), 'Syne', sans-serif",
@@ -513,3 +566,4 @@ export default function Hero() {
     </>
   );
 }
+

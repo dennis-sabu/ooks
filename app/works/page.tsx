@@ -10,8 +10,9 @@ import { useRef } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROJECTS } from "@/lib/data";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function WorksPage() {
-    gsap.registerPlugin(ScrollTrigger);
     const containerRef = useRef<HTMLDivElement>(null);
 
     useGSAP(() => {

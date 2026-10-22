@@ -1,6 +1,5 @@
 "use client";
 
-export const runtime = 'edge';
 
 import Navigation from "@/components/nav/Navigation";
 import { PROJECTS } from "@/lib/data";
@@ -12,6 +11,8 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function CaseStudyPage() {
     const params = useParams(); // Unwrap params
@@ -34,8 +35,6 @@ export default function CaseStudyPage() {
 
         return () => clearTimeout(timeout);
     }, []);
-
-    gsap.registerPlugin(ScrollTrigger);
 
     useGSAP(() => {
         if (!project) return;
@@ -85,7 +84,7 @@ export default function CaseStudyPage() {
             });
         });
 
-    }, { scope: containerRef, dependencies: [project] });
+    }, { scope: containerRef, dependencies: [slug] });
 
     if (!project) {
         return (
@@ -217,10 +216,9 @@ export default function CaseStudyPage() {
                         <div className="p-8 border border-white/10 rounded-2xl bg-zinc-900/30">
                             <h3 className="font-syne text-xl font-bold mb-4 uppercase">Tech Stack</h3>
                             <div className="flex flex-wrap gap-2">
-                                <span className="px-3 py-1 bg-white/5 rounded-full text-xs font-mono">Next.js</span>
-                                <span className="px-3 py-1 bg-white/5 rounded-full text-xs font-mono">Tailwind</span>
-                                <span className="px-3 py-1 bg-white/5 rounded-full text-xs font-mono">GSAP</span>
-                                <span className="px-3 py-1 bg-white/5 rounded-full text-xs font-mono">React</span>
+                                {(project.techStack ?? ["Next.js", "Tailwind", "GSAP", "React"]).map((tech) => (
+                                    <span key={tech} className="px-3 py-1 bg-white/5 rounded-full text-xs font-mono">{tech}</span>
+                                ))}
                             </div>
                         </div>
                     </div>

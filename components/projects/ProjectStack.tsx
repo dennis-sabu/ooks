@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef } from "react";
 import Image from "next/image";
@@ -13,12 +13,27 @@ import { ArrowUpRight } from "lucide-react";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function ProjectStack() {
+    const sectionRef = useRef<HTMLElement>(null);
     // Select top 4 projects
     const selectedProjects = PROJECTS.slice(0, 4);
 
+    useGSAP(() => {
+        gsap.fromTo(".projects-heading",
+            { y: 40, opacity: 0 },
+            {
+                y: 0, opacity: 1, duration: 1, ease: "power3.out",
+                scrollTrigger: {
+                    trigger: ".projects-heading",
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                }
+            }
+        );
+    }, { scope: sectionRef });
+
     return (
-        <section id="projects" className="bg-black text-white py-16 md:py-32 relative z-10">
-            <div className="container mx-auto px-4 mb-12 md:mb-20">
+        <section ref={sectionRef} id="projects" className="bg-black text-white py-16 md:py-32 relative z-10">
+            <div className="container mx-auto px-4 mb-12 md:mb-20 projects-heading">
                 <h2 className="font-syne text-3xl md:text-7xl font-bold mb-4 md:mb-6 leading-tight">
                     Selected <span className="text-accent2">Works</span>.
                 </h2>
@@ -37,12 +52,27 @@ export default function ProjectStack() {
 }
 
 function ProjectCard({ project, index }: { project: any, index: number }) {
-    // Generate a consistent color based on index or category for the gradient fallback/overlay
-    const colors = ["#CCFF00", "#8B5CF6", "#FF5F56", "#27C93F"];
-    const accentColor = colors[index % colors.length];
+    const cardRef = useRef<HTMLDivElement>(null);
+
+    useGSAP(() => {
+        gsap.fromTo(cardRef.current,
+            { y: 60, opacity: 0 },
+            {
+                y: 0, opacity: 1, duration: 1, ease: "power3.out",
+                scrollTrigger: {
+                    trigger: cardRef.current,
+                    start: "top 88%",
+                    toggleActions: "play none none none"
+                }
+            }
+        );
+    }, { scope: cardRef });
 
     return (
-        <div className="sticky top-16 md:top-20 min-h-[70vh] md:min-h-[600px] w-full bg-zinc-900 border border-white/10 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl transition-transform duration-500 origin-top group">
+        <div
+            ref={cardRef}
+            className="sticky top-16 md:top-20 min-h-[70vh] md:min-h-[600px] w-full bg-zinc-900 border border-white/10 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl transition-transform duration-500 origin-top group"
+        >
             <div className="grid grid-cols-1 lg:grid-cols-2 h-full">
 
                 {/* Content Side */}
@@ -82,7 +112,7 @@ function ProjectCard({ project, index }: { project: any, index: number }) {
                         src={project.image}
                         alt={project.project}
                         fill
-                        className={`object-cover transition-transform duration-700 ${project.imageFit || 'object-center'}`}
+                        className={`object-cover transition-transform duration-700 group-hover:scale-105 ${project.imageFit || "object-center"}`}
                         sizes="(max-width: 768px) 100vw, 50vw"
                     />
 
@@ -96,5 +126,5 @@ function ProjectCard({ project, index }: { project: any, index: number }) {
                 </div>
             </div>
         </div>
-    )
+    );
 }

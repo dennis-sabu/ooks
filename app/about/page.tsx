@@ -12,8 +12,9 @@ import { ArrowRight, Globe, Code, Cpu } from "lucide-react";
 // Note: Metadata export not available in client components
 // SEO handled by og-image and layout metadata
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function AboutPage() {
-    gsap.registerPlugin(ScrollTrigger);
     const containerRef = useRef<HTMLDivElement>(null);
     const scrollContainerRef = useRef<HTMLDivElement>(null);
 
@@ -200,7 +201,7 @@ export default function AboutPage() {
                             Start <br />Now.
                         </h2>
                         <Link href="/contact" className="inline-flex items-center gap-4 text-2xl md:text-4xl font-mono border-b-2 border-black pb-2 hover:gap-8 transition-all duration-300">
-                            Start a Project <ArrowRight size={40} />
+                            Get In Touch <ArrowRight size={40} />
                         </Link>
                     </div>
                 </div>

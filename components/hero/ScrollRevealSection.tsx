@@ -38,20 +38,20 @@ export default function ScrollRevealSection() {
     const textElements = [
         { type: "text", content: "I" },
         { type: "text", content: "build" },
-        { type: "avatar", src: "/highrange.webp" },
-        { type: "text", content: "premium" },
+        { type: "avatar", src: "/asthra-robot.webp" },
+        { type: "text", content: "modern" },
         { type: "break" },
-        { type: "text", content: "digital" },
-        { type: "text", content: "experiences" },
-        { type: "avatar", src: "/notebin.webp" },
+        { type: "text", content: "web" },
+        { type: "text", content: "interfaces" },
+        { type: "avatar", src: "/olam.webp" },
+        { type: "text", content: "and" },
+        { type: "break" },
+        { type: "text", content: "connected" },
+        { type: "avatar", src: "/campusnet.webp" },
+        { type: "text", content: "hardware" },
         { type: "text", content: "that" },
-        { type: "break" },
-        { type: "text", content: "elevate" },
-        { type: "avatar", src: "/me.webp" },
-        { type: "text", content: "brands" },
-        { type: "text", content: "into" },
-        { type: "text", content: "the" },
-        { type: "text", content: "future." }
+        { type: "text", content: "actually" },
+        { type: "text", content: "works." }
     ];
 
     const totalAnimatableItems = textElements.filter(t => t.type !== "break").length;
@@ -100,6 +100,7 @@ export default function ScrollRevealSection() {
                                             src={el.src!}
                                             alt="avatar"
                                             fill
+                                            sizes="(max-width: 640px) 40px, (max-width: 768px) 64px, 104px"
                                             className="object-cover"
                                         />
                                     </div>

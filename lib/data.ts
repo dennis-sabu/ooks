@@ -14,9 +14,87 @@ export type Project = {
     liveUrl?: string;
     repoUrl?: string;
     imageFit?: string;
+    techStack?: string[];
 };
 
 export const PROJECTS: Project[] = [
+    {
+        project: "ASTHRA Welcome Robot",
+        id: "12",
+        category: "Interactive Web Application",
+        layout: "Standard",
+        slug: "asthra-welcome-robot",
+        client: "SJCET Asthra 11.0",
+        services: "Next.js, TypeScript, Three.js, Supabase",
+        year: "2026",
+        liveUrl: "https://asthra-welcome-robot.vercel.app/",
+        repoUrl: "https://github.com/dennis-sabu/ASTHRA-Welcome-Robot",
+        challenge: "Festival visitors need quick answers about events, venues, schedules, and registration, while organisers need a consistent welcome experience across a large campus. A static notice board or printed programme cannot adapt to individual questions or capture on-site feedback.",
+        solution: "A browser-based welcome robot interface for Asthra 11.0 that combines a voice-guided event directory, an ID scanning station, and a feedback flow. A speech-synthesis state machine and intent matcher respond to event, venue, schedule, and registration queries; camera captures are compressed and sent to an OCR endpoint for name recognition, with results read aloud and shown in the HUD. The Next.js app uses Three.js for the animated background, Supabase for feedback storage, and an admin view for reviewing responses.",
+        image: "/asthra-robot.webp",
+        techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "Web Speech API", "Supabase"]
+    },
+    {
+        project: "FlowState — OLAM 2.0",
+        id: "10",
+        category: "Full-Stack Development",
+        layout: "Standard",
+        slug: "flowstate-olam-2",
+        client: "Hackathon Project",
+        services: "Next.js, Supabase, TypeScript, ESP32, Groq",
+        year: "2026",
+        liveUrl: "https://olam-2-0.vercel.app/",
+        repoUrl: "https://github.com/dennis-sabu/OLAM2.0-TITENS",
+        challenge: "Static task managers treat every day as if it offers the same capacity. For students, usable focus time changes with sleep, stress, energy, and deadline pressure, so fixed to-do lists often produce unrealistic plans and carried-over work.",
+        solution: "FlowState turns a short daily check-in into a realistic study plan. A deterministic engine calculates capacity from available time, energy, stress and sleep, scores tasks by deadline and priority, then applies KEEP, REDUCE or MOVE decisions. Built with Next.js, Supabase auth and Postgres with row-level security, Groq-powered task parsing and insights, and an ESP32 desk companion that receives the top two tasks over Web Bluetooth.",
+        image: "/olam.webp",
+        techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Groq", "ESP32", "Web Bluetooth"]
+    }, {
+        project: "MediLink",
+        id: "05",
+        category: "Hackathon Project",
+        layout: "Standard",
+        slug: "medilink",
+        client: "Hackathon Project",
+        services: "Web Development, UI Design",
+        year: "2025",
+        liveUrl: "https://esv31x.vercel.app/",
+        challenge: "During medical emergencies, seconds count. However, critical patient data is often siloed across different hospital systems or physical paper records, making it difficult for first responders and doctors to access vital history, allergies, and current medications instantly. This fragmentation can lead to delayed treatment and preventable errors.",
+        solution: "MediLink was prototyped as a centralized, emergency-first dashboard that aggregates essential patient data into a clean, readable interface. Designed for speed and clarity, the UI prioritizes visibility and quick navigation. We implemented secure data handling patterns and responsive layouts to ensure the system is accessible on tablets and hospital workstations alike, providing a unified view that can save lives.",
+        image: "/medilink.webp"
+    },
+    {
+        project: "CampusNet",
+        id: "11",
+        category: "Full-Stack Development",
+        layout: "Standard",
+        slug: "campusnet",
+        client: "Personal Project",
+        services: "Next.js, TypeScript, Supabase, Tailwind CSS",
+        year: "2026",
+        liveUrl: "https://aser-eosin.vercel.app/",
+        repoUrl: "https://github.com/dennis-sabu/CampusNet",
+        challenge: "Campus resources, skills and spare seats are usually exchanged through scattered WhatsApp groups and notice boards. Students have no structured way to see what is available, confirm who they are dealing with, or keep a conversation tied to the item or ride in question.",
+        solution: "CampusNet is a student-focused resource network built around four listing types: resources, needs, rides, and skills. Students can publish items with pricing or sharing terms, post requests, offer seats, and list skills, then start a conversation that stays linked to the relevant listing. The app uses Next.js server actions and Supabase for authentication, Postgres data, and realtime chat, with profile verification status and optional WhatsApp contact.",
+        image: "/campusnet.webp",
+        techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"]
+    },
+
+    {
+        project: "ASTHRA Vision",
+        id: "13",
+        category: "Computer Vision",
+        layout: "Standard",
+        slug: "asthra-vision",
+        client: "ASTHRA Welcome Robot",
+        services: "Python, OpenCV, Ultralytics YOLO, Raspberry Pi",
+        year: "2026",
+        repoUrl: "https://github.com/dennis-sabu/asthra-vision",
+        challenge: "A welcome robot needs to know which visitor it is addressing and where that person is in the frame before it can turn or respond. Raw per-frame detections are noisy, and switching targets whenever another person appears breaks continuity.",
+        solution: "ASTHRA Vision is the computer vision subsystem for the ASTHRA welcome robot. It runs YOLO person detection on webcam or ESP32-CAM frames, locks a target with IoU matching and a timeout, smooths position using an exponential moving average, and derives distance, screen zone, and a virtual neck yaw angle. The repository includes Raspberry Pi 4 deployment scripts and NCNN export guidance; physical servo control is not implemented yet.",
+        image: "/asthra-vision.webp",
+        techStack: ["Python", "OpenCV", "Ultralytics YOLO", "Raspberry Pi"]
+    },
     {
         project: "Highrange Updates",
         id: "00",
@@ -59,20 +137,7 @@ export const PROJECTS: Project[] = [
         solution: "DeepChat delivers a state-of-the-art conversational experience by leveraging the speed of Next.js and the flexibility of Tailwind CSS. Authentication is handled seamlessly via Clerk, ensuring user data privacy without friction. The application uses Firebase for scalable chat history storage, allowing users to pick up conversations exactly where they left off. The UI is heavily polished with GSAP animations, giving typing indicators and message bubbles a distinct, modern dynamism.",
         image: "/deepchat.webp"
     },
-    {
-        project: "MediLink",
-        id: "05",
-        category: "Hackathon Project",
-        layout: "Standard",
-        slug: "medilink",
-        client: "Hackathon Project",
-        services: "Web Development, UI Design",
-        year: "2025",
-        liveUrl: "https://esv31x.vercel.app/",
-        challenge: "During medical emergencies, seconds count. However, critical patient data is often siloed across different hospital systems or physical paper records, making it difficult for first responders and doctors to access vital history, allergies, and current medications instantly. This fragmentation can lead to delayed treatment and preventable errors.",
-        solution: "MediLink was prototyped as a centralized, emergency-first dashboard that aggregates essential patient data into a clean, readable interface. Designed for speed and clarity, the UI prioritizes visibility and quick navigation. We implemented secure data handling patterns and responsive layouts to ensure the system is accessible on tablets and hospital workstations alike, providing a unified view that can save lives.",
-        image: "/medilink.webp"
-    },
+
     {
         project: "Johns Jose Portfolio",
         id: "johns-jose-portfolio",
@@ -115,20 +180,7 @@ export const PROJECTS: Project[] = [
         solution: "StackBox acts as the ultimate curator and workstation for the AI era. It aggregates the most powerful AI tools into a single, unified dashboard. We focused on creating a highly visual, grid-based interface that allows users to categorize, rate, and quickly launch their favorite tools. The platform streamlines workflows by providing one home base for all generative AI tasks.",
         image: "/stack.webp"
     },
-    {
-        project: "AI Personal Assistant",
-        id: "08",
-        category: "AI Web Application",
-        layout: "Wide",
-        slug: "ai-personal-assistant",
-        client: "Personal Project",
-        services: "AI Integration, Voice UI",
-        year: "2025",
-        liveUrl: "https://chatbot-lac-eight-14.vercel.app/",
-        challenge: "Most virtual assistants feel robotic and slow. Users want an assistant that not only answers questions but does so with personality and speed, mimicking a real human interaction rather than a database query. Latency and clunky text-to-speech interfaces often break the immersion.",
-        solution: "This project re-imagines the virtual assistant with a focus on fluidity and voice. By integrating advanced Google APIs for speech synthesis and recognition, combined with a highly reactant frontend, we achieved a conversational flow that feels near-instant. The visual interface pulses and reacts to voice input, creating a sense of presence and intelligence that static chat windows lack.",
-        image: "/chatbot.webp"
-    },
+
     {
         project: "V1 Portfolio",
         id: "03",
@@ -144,35 +196,8 @@ export const PROJECTS: Project[] = [
         image: "/portfolio.webp",
         imageFit: "object-left"
     },
-    {
-        project: "V2 Portfolio Template",
-        id: "04-V2",
-        category: "Portfolio Website",
-        layout: "Standard",
-        slug: "v2-portfolio-template",
-        client: "Self",
-        services: "UI Design, Frontend Development",
-        year: "2025",
-        liveUrl: "https://dennissabu.vercel.app/",
-        challenge: "Designers and developers often struggle to balance personality with professionalism. The goal was to create a secondary design language that offered a different 'flavor'—more experimental and grid-breaking—while retaining the core usability principles of V1.",
-        solution: "V2 pushes the boundaries of standard web layouts. It employs asymmetrical grids, aggressive negative space, and experimental navigation patterns. It's designed for those who want to make a bold statement immediately. Dark modes are deeper, font pairings are more daring, and the overall feel is distinctly 'editorial'.",
-        image: "/portfoli2.webp",
-        imageFit: "object-left"
-    },
-    {
-        project: "Modern UI Portfolio",
-        id: "04",
-        category: "UI Design Website",
-        layout: "Standard",
-        slug: "modern-ui-portfolio",
-        client: "Self",
-        services: "UI Design, Frontend Development",
-        year: "2025",
-        liveUrl: "https://world-news-pi.vercel.app/",
-        challenge: "Exploring the intersection of brutalism and modern interactivity. The challenge was to create a layout that feels raw and unpolished yet performs with silky smoothness on all devices.",
-        solution: "This concept project explores extreme typography and 'anti-design' trends. It prioritizes visual impact over convention, using overlapping elements and marquee text to create energy. Under the hood, however, it remains strictly performant Next.js code, proving that experimental visuals don't have to sacrifice speed.",
-        image: "/news.webp"
-    },
+
+
     {
         project: "KeepUp",
         id: "09",
@@ -187,4 +212,5 @@ export const PROJECTS: Project[] = [
         image: "/keepup.webp",
         gallery: ["/keepup-dashboard.webp", "/keepup-newtask-page.webp", "/keepup-ondording.webp"]
     },
+
 ];

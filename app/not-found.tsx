@@ -43,17 +43,22 @@ export default function NotFound() {
                 skewX: 0,
                 color: "#FFFFFF"
             });
+    }, { scope: containerRef });
 
-        // Loop floating animation
-        gsap.to(".floating-code", {
+    // Animate floating-code elements after they're added to the DOM
+    useEffect(() => {
+        if (glitchLines.length === 0) return;
+        const targets = document.querySelectorAll(".floating-code");
+        if (targets.length === 0) return;
+        gsap.to(targets, {
             y: 20,
             duration: 2,
             repeat: -1,
             yoyo: true,
-            ease: "sine.inOut"
+            ease: "sine.inOut",
+            stagger: 0.05
         });
-
-    }, { scope: containerRef });
+    }, [glitchLines]);
 
     return (
         <main ref={containerRef} className="min-h-screen bg-black text-white flex flex-col items-center justify-center overflow-hidden relative selection:bg-accent1 selection:text-black">

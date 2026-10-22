@@ -17,12 +17,12 @@ export default function Footer() {
                 </h2>
 
                 <p className="font-inter text-zinc-400 text-lg md:text-xl max-w-xl mx-auto mb-16">
-                    I&apos;m currently open for select freelance work. If you have a project meaningful to you, let&apos;s build it together.
+                    Always excited about high-impact engineering projects, system architecture, and new opportunities. Let&apos;s build something remarkable.
                 </p>
 
                 <Link href="/contact" className="group relative px-8 py-4 bg-transparent border border-white/20 rounded-full overflow-hidden hover:border-accent1 transition-colors duration-300 inline-block">
                     <span className="relative z-10 font-mono font-bold group-hover:text-black transition-colors duration-300 flex items-center gap-4">
-                        START PROJECT <span className="text-xl">→</span>
+                        LET&apos;S CONNECT <span className="text-xl">→</span>
                     </span>
                     <div className="absolute inset-0 bg-accent1 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
                 </Link>
